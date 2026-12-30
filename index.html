@@ -33,8 +33,13 @@ a{color:inherit}
 .nav :focus-visible{outline-color:#7CE3D0;box-shadow:none}
 .id{display:flex;align-items:flex-end;justify-content:space-between;gap:2.5rem;padding:.9rem 1.1rem 1.1rem}
 .id h1{font-weight:850;font-stretch:62%;font-size:min(12.4vw,24vh);line-height:.8;letter-spacing:-.022em;white-space:nowrap;padding-bottom:.13em}
-.id p{max-width:40ch;font-size:1.06rem;line-height:1.45}
-.id p+p{margin-top:.5rem;font-weight:650}
+.id>div{flex:0 1 38rem}
+.id p{font-size:1.06rem;line-height:1.4}
+.id p+p{margin-top:.35rem;font-weight:650}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
+.two a{display:block;background:#000;color:#fff;padding:.6rem .75rem .7rem;font-size:.95rem;line-height:1.35;text-decoration:none}
+.two b{display:block;font-size:1.15rem;font-weight:800;color:#7CE3D0;text-decoration:underline;text-underline-offset:.18em}
+.two a:hover{background:#fff;color:#000}.two a:hover b{color:#000}
 
 .top{position:sticky;top:var(--bar);z-index:3;background:var(--c);transition:background-color .25s;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:.55rem 1.1rem .65rem}
 .q{font-weight:850;font-stretch:62%;font-size:min(4.1vw,4.4rem);line-height:1;letter-spacing:-.012em;white-space:nowrap}
@@ -104,9 +109,12 @@ button:hover{background:#000;color:#fff}
   .hero{height:190vh;height:190svh}
   .id{display:block}
   .id h1{font-size:19.6vw;margin-bottom:.35rem}
-  .id p{font-size:1rem}
-  .nav{justify-content:space-between;padding:0 .15rem}
-  .nav a{padding:0 .25rem;font-stretch:62%;font-size:min(1.05rem,4vw)}
+  .id p{font-size:.97rem;line-height:1.35}
+  .two{gap:.4rem;margin-top:.6rem}
+  .two a{font-size:.87rem;line-height:1.3;padding:.5rem .6rem .6rem}
+  .two b{font-size:1.02rem}
+  .nav{justify-content:space-between}
+  .nav a{padding:0 .7rem}
   .nav .me0{display:none}
   .soon{display:block!important}
   .soon img{margin-top:1.2rem}
@@ -129,7 +137,7 @@ button:hover{background:#000;color:#fff}
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Main">
-  <a class="me0" href="#top">Genell Zuciya</a><a href="#photos">Photography</a><a href="https://www.ilovephotons.com/">Design work</a><a href="https://www.nexuslabspace.com/">Nexus Lab Space</a><a href="#tools">Digital tools</a><a href="#contact">Contact</a>
+  <a class="me0" href="#top">Genell Zuciya</a><a href="#photos">Photography</a><a href="#tools">Digital tools</a><a href="#contact">Contact</a>
 </nav>
 <header class="hero" id="top">
   <div class="stage">
@@ -141,7 +149,11 @@ button:hover{background:#000;color:#fff}
     <div class="id">
       <h1>Genell Zuciya</h1>
       <div><p>I’m a multidisciplinary artist, inventor, and biomimicry practitioner who explores how the intelligence of living systems can inform new technologies and expand human imagination.</p>
-      <p>That’s a hoof fungus I’m throwing.</p></div>
+      <p>That’s a hoof fungus I’m throwing!</p>
+      <div class="two">
+        <a href="https://www.ilovephotons.com/"><b>Design work</b>18+ years in immersive design, from theme parks and museums to concert tours.</a>
+        <a href="https://www.nexuslabspace.com/"><b>Nexus Lab Space</b>My private consultancy and innovation hub in Albuquerque.</a>
+      </div></div>
     </div>
   </div>
 </header>
@@ -259,8 +271,8 @@ button:hover{background:#000;color:#fff}
       <p style="margin-top:1.2rem">I photograph cattle wherever I travel. These two were in Scotland. I’ve also met them <a href="#highland-cow" data-go="highland-cow">out in the field</a>, in <a href="#andes-cattle" data-go="andes-cattle">the high Andes of Peru</a> and in <a href="#hi-cattle" data-go="hi-cattle">Hawaiʻi</a>.</p>
     </div>
     <ul class="links">
-      <li><a href="https://www.nexuslabspace.com/"><b>Nexus Lab Space</b>My independent innovation studio, where lessons from nature become products, learning tools and experiences.</a></li>
-      <li><a href="https://www.ilovephotons.com/"><b>Design work</b>More than 18 years in immersive design.</a></li>
+      <li><a href="https://www.nexuslabspace.com/"><b>Nexus Lab Space</b>My private consultancy and innovation hub in Albuquerque.</a></li>
+      <li><a href="https://www.ilovephotons.com/"><b>Design work</b>18+ years in immersive design, from theme parks and museums to concert tours.</a></li>
       <li><a href="mailto:genellzuciya@gmail.com"><b>Email me</b>genellzuciya@gmail.com</a></li>
     </ul>
   </div>
