@@ -1,501 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Field Notes — Genell Zuciya</title>
-<meta name="description" content="Photographs by Genell Zuciya. Documentarian and citizen scientist. Sequenced by colour." />
-<meta property="og:title" content="Field Notes — Genell Zuciya" />
-<meta property="og:description" content="Photographs by Genell Zuciya. Documentarian and citizen scientist." />
-<meta property="og:image" content="images/gz-cows.jpg" />
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes, photographs by Genell Zuciya</title>
+<meta name="description" content="Photographs by Genell Zuciya. Each one asks a question.">
+<meta property="og:title" content="Field Notes, photographs by Genell Zuciya">
+<meta property="og:description" content="Photographs by Genell Zuciya. Each one asks a question.">
+<meta property="og:image" content="https://genellzuciya-dev.github.io/fieldnotes/images/hummingbird.jpg">
 <style>
-*{ box-sizing:border-box; margin:0; padding:0; }
-:root{
-  --ink:#08060A; --ink2:#100B12; --bone:#F4F0EA; --muted:#8F7F8C;
-  --fuchsia:#FF4FD8; --ember:#FF7A33;
-  --c-red:#E8402E; --c-orange:#FF7A33; --c-green:#8FBF3C;
-  --c-white:#F4F0EA; --c-blue:#5B93DB; --c-magenta:#FF4FD8;
-  --c-vermilion:#E5502B; --c-indigo:#5566C4; --c-slate:#8A97A6;
-  --accent:#FF7A33;
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BB-02FF,U+1E00-1EFF}
+:root{--c:#FF9A1F;--k:#000;--gap:3px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--c);transition:background-color .25s}
+body{font:400 1rem/1.5 Archivo,"Arial Narrow",Arial,sans-serif;color:var(--k);min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:4px solid #000;outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:.55rem 1.1rem .65rem}
+.q{font-weight:850;font-stretch:62%;font-size:min(4.1vw,4.4rem);line-height:1;letter-spacing:-.012em;white-space:nowrap}
+.who{flex:none;font-size:.88rem;line-height:1.4;text-align:right}
+.who h1{font-size:1rem;font-weight:750;line-height:1.3}
+.who a{margin-left:.9rem;text-underline-offset:.2em}
+
+.wall{display:flex;flex-wrap:wrap;gap:var(--gap)}
+.p{position:relative;display:block;flex:var(--r) 1 calc(var(--r)*180px);overflow:hidden;cursor:zoom-in;background:rgba(0,0,0,.25)}
+.wall.set .p{flex:none}
+.p img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.d{display:none}
+.wall.on .p:not(.cur) img{opacity:.28}
+
+dialog{border:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--c);color:#000;overflow:auto}
+.v{display:grid;grid-template-columns:minmax(0,1fr) clamp(19rem,29vw,28rem);min-height:100%}
+.v figure{position:sticky;top:0;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;background:#000}
+.v figure img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.s{display:flex;flex-direction:column;padding:1.4rem 1.6rem 1.6rem}
+.s h2{font-weight:850;font-stretch:62%;font-size:clamp(2.6rem,4.7vw,4.6rem);line-height:.94;letter-spacing:-.012em;text-wrap:balance;margin:auto 0 1.6rem}
+.s h3{font-size:1.15rem;font-weight:750;line-height:1.3}
+.s em{display:block}
+.s p{margin-top:.8rem;font-size:1.06rem;max-width:42ch}
+.s .pl{font-weight:600;margin-bottom:auto}
+.b{display:flex;gap:.5rem;margin-top:1.8rem}
+button{font:650 1rem/1 Archivo,Arial,sans-serif;color:#000;background:none;border:2px solid #000;padding:.8rem 1rem;cursor:pointer;min-height:46px}
+button:hover{background:#000;color:#fff}
+.x{margin-left:auto}
+
+@media(max-width:820px){
+  .top{display:block;padding:.9rem .9rem 1rem}
+  .q{font-size:clamp(2.5rem,12.5vw,4rem);line-height:.92;white-space:normal}
+  .who{text-align:left;margin-top:.8rem}
+  .who a{margin:0 1rem 0 0;display:inline-block;padding:.35rem 0}
+  .v{display:block}
+  .v figure{position:static;height:auto;min-height:0}
+  .v figure img{width:100%;max-height:62vh;max-height:62dvh}
+  .s{padding:1.1rem 1rem 1.4rem}
+  .s h2{margin:0 0 1rem;font-size:clamp(2.3rem,11vw,3.6rem)}
 }
-html{ scroll-behavior:smooth; }
-body{ background:var(--ink); color:var(--bone); font-family:'Instrument Serif',Georgia,serif; overflow-x:hidden; }
-
-nav{ position:fixed; inset:0 0 auto 0; z-index:50; display:flex; align-items:center;
-     justify-content:space-between; padding:1.2rem 2.5rem;
-     background:linear-gradient(to bottom, rgba(8,6,10,0.92), rgba(8,6,10,0)); }
-.logo{ font-family:'Syne',sans-serif; font-weight:800; font-size:0.9rem; letter-spacing:0.18em;
-       text-transform:uppercase; display:flex; align-items:center; gap:0.6rem; }
-.dot{ width:8px; height:8px; border-radius:50%; background:var(--accent); transition:background 1s ease; }
-.nav-links{ display:flex; gap:1.7rem; list-style:none; }
-.nav-links a{ font-family:'Syne',sans-serif; font-size:0.68rem; font-weight:600; letter-spacing:0.2em;
-              text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .25s; }
-.nav-links a:hover,.nav-links a:focus-visible{ color:var(--accent); }
-
-.hero{ position:relative; min-height:100vh; display:flex; align-items:flex-end;
-       padding:0 2.5rem 3rem; overflow:hidden; }
-.hero-img{ position:absolute; inset:0; }
-.hero-img img{ width:100%; height:100%; object-fit:cover; object-position:center 35%; }
-.hero-img::after{ content:''; position:absolute; inset:0;
-  background:linear-gradient(to top, var(--ink) 3%, rgba(8,6,10,0.5) 42%, rgba(8,6,10,0.08) 80%); }
-.hero-cap{ position:relative; z-index:2; width:100%; display:flex; align-items:flex-end;
-           justify-content:space-between; flex-wrap:wrap; gap:2rem; }
-.hero-role{ font-family:'Space Mono',monospace; font-size:0.62rem; letter-spacing:0.3em;
-            text-transform:uppercase; color:var(--ember); display:block; margin-bottom:0.9rem; }
-.hero-name{ font-family:'Syne',sans-serif; font-weight:800; letter-spacing:-0.03em; line-height:0.88;
-            font-size:clamp(2.6rem,8vw,6.4rem); }
-.hero-note{ font-family:'Space Mono',monospace; font-size:0.58rem; letter-spacing:0.2em;
-            text-transform:uppercase; color:var(--muted); line-height:2.1; text-align:right; }
-.hero-note b{ color:var(--bone); font-weight:400; }
-.grain{ position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0.045;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"); }
-
-/* part divider */
-.part{ padding:7rem 2.5rem 1rem; }
-.part-eyebrow{ font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.34em;
-               text-transform:uppercase; color:var(--muted); display:block; margin-bottom:0.8rem; }
-.part-title{ font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2rem,5vw,3.4rem);
-             letter-spacing:-0.03em; line-height:1; }
-.part-title em{ font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--accent); }
-.part-blurb{ font-family:'Instrument Serif',serif; font-size:1.05rem; color:var(--muted);
-             max-width:52ch; line-height:1.7; margin-top:1.4rem; }
-
-.band{ padding:4.5rem 2.5rem; position:relative; }
-.band-head{ display:flex; align-items:center; gap:1.4rem; margin-bottom:3rem;
-            border-top:1px solid currentColor; padding-top:1.1rem; }
-.band-name{ font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1.4rem,3vw,2.2rem);
-            letter-spacing:-0.02em; color:currentColor; }
-.band-chip{ width:13px; height:13px; background:currentColor; flex:none; }
-.band-hex{ font-family:'Space Mono',monospace; font-size:0.58rem; letter-spacing:0.22em;
-           text-transform:uppercase; color:currentColor; opacity:0.7; margin-left:auto; }
-.bc-red{ color:var(--c-red); } .bc-orange{ color:var(--c-orange); } .bc-green{ color:var(--c-green); }
-.bc-white{ color:var(--c-white); } .bc-blue{ color:var(--c-blue); } .bc-magenta{ color:var(--c-magenta); }
-.bc-vermilion{ color:var(--c-vermilion); } .bc-indigo{ color:var(--c-indigo); } .bc-slate{ color:var(--c-slate); }
-
-.frames{ display:grid; grid-template-columns:repeat(2, 1fr);
-         gap:2.5rem 1.6rem; align-items:start; }
-figure{ position:relative; margin:0; }
-figure.wide{ grid-column:auto; }
-.frames > figure:last-child:nth-child(odd):not(.tall){ grid-column:1 / -1; }
-.frames > figure:last-child:nth-child(odd):not(.tall) .shot img{ aspect-ratio:21/9; height:auto; }
-.shot{ display:block; width:100%; border:0; padding:0; background:var(--ink2);
-       overflow:hidden; cursor:zoom-in; }
-.shot img{ display:block; width:100%; aspect-ratio:3/2; height:auto; object-fit:cover; transition:transform 1s cubic-bezier(.2,.7,.3,1); }
-/* orientation frames — match the frame to the photo instead of forcing 440px */
-figure.tall .shot img{ aspect-ratio:3/4; }
-/* portrait shots match the height of a standard landscape: at 3/4 ratio that means half the column width */
-@media(min-width:1001px){ figure.tall .shot{ width:50%; } }
-figure.pano .shot img{ aspect-ratio:2/1; }
-.shot:hover img, .shot:focus-visible img{ transform:scale(1.03); }
-.shot:focus-visible{ outline:2px solid currentColor; outline-offset:4px; }
-/* optional emphasis: a photo can span two columns when it deserves the room */
-figure.wide{ grid-column:span 2; }
-@media(max-width:760px){ figure.wide{ grid-column:auto; } }
-
-.cap{ display:block; margin-top:1.2rem; }
-.c-name{ font-family:'Syne',sans-serif; font-weight:700; font-size:1.02rem; display:block;
-         letter-spacing:-0.01em; color:var(--bone); }
-.c-latin{ font-family:'Instrument Serif',serif; font-style:italic; font-size:0.95rem;
-          color:currentColor; display:block; margin-top:0.1rem; }
-.c-text{ font-family:'Instrument Serif',serif; font-size:0.95rem; line-height:1.7;
-         color:var(--muted); margin-top:0.6rem; max-width:48ch; }
-.c-text b{ color:var(--bone); font-weight:400; }
-.c-meta{ font-family:'Space Mono',monospace; font-size:0.52rem; letter-spacing:0.18em;
-         text-transform:uppercase; color:var(--muted); opacity:0.65; display:block; margin-top:0.7rem; }
-
-/* portrait interludes — you, working */
-.interlude{ grid-column:1 / -1; display:grid; grid-template-columns:1.4fr 1fr;
-            gap:1.6rem; align-items:center; margin:1rem 0; }
-.interlude figure{ grid-column:auto; }
-.interlude .who{ grid-column:auto; }
-.who-tag{ font-family:'Space Mono',monospace; font-size:0.58rem; letter-spacing:0.24em;
-          text-transform:uppercase; color:var(--accent); display:block; margin-bottom:0.7rem; }
-.who-text{ font-family:'Instrument Serif',serif; font-size:1.1rem; line-height:1.65; color:var(--bone); }
-.who-text b{ color:var(--accent); font-weight:400; }
-
-.an{ opacity:0; transform:translateY(46px) scale(0.985);
-     transition:opacity 1.1s cubic-bezier(.2,.7,.3,1), transform 1.1s cubic-bezier(.2,.7,.3,1); }
-.an.in{ opacity:1; transform:none; }
-.an.d1{ transition-delay:.16s; }
-
-.pending{ margin:2rem 2.5rem 0; border:1px dashed rgba(255,79,216,0.28); padding:2.6rem; text-align:center; }
-.pending h2{ font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:0.5rem; }
-.pending p{ font-family:'Space Mono',monospace; font-size:0.58rem; letter-spacing:0.22em;
-            text-transform:uppercase; color:var(--fuchsia); }
-footer{ margin-top:6rem; border-top:1px solid rgba(255,79,216,0.18); background:var(--ink2);
-        padding:4rem 2.5rem 3rem; display:flex; align-items:flex-end; justify-content:space-between;
-        flex-wrap:wrap; gap:2rem; }
-.links{ display:flex; gap:0.85rem; flex-wrap:wrap; }
-.btn{ font-family:'Syne',sans-serif; font-size:0.66rem; font-weight:700; letter-spacing:0.18em;
-      text-transform:uppercase; text-decoration:none; padding:0.85rem 1.5rem;
-      border:1px solid var(--fuchsia); color:var(--fuchsia); transition:.25s; }
-.btn:hover,.btn:focus-visible{ background:var(--fuchsia); color:var(--ink); }
-.btn-solid{ background:var(--ember); border-color:var(--ember); color:var(--ink); }
-.btn-solid:hover,.btn-solid:focus-visible{ background:#E0621F; border-color:#E0621F; }
-.copy{ font-family:'Space Mono',monospace; font-size:0.55rem; letter-spacing:0.1em; color:var(--muted); opacity:0.6; }
-
-.lb{ position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center;
-     background:rgba(8,6,10,0.98); padding:2.5rem; cursor:zoom-out; }
-.lb.open{ display:flex; }
-.lb img{ max-width:100%; max-height:88vh; object-fit:contain; }
-.lb-cap{ position:absolute; bottom:1.2rem; left:0; right:0; text-align:center;
-  font-family:'Space Mono',monospace; font-size:0.55rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
-.lb-close{ position:absolute; top:1.2rem; right:1.8rem; background:none; border:0; cursor:pointer;
-  font-family:'Syne',sans-serif; font-size:1.3rem; color:var(--bone); }
-
-
-/* hoof fungus horizontal strip */
-.hooffungus{ padding:3rem 2.5rem 1rem; }
-.hoof-tag{ font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.3em;
-           text-transform:uppercase; color:var(--ember); display:block; margin-bottom:0.7rem; }
-.hoof-title{ font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1.5rem,3vw,2.2rem);
-             letter-spacing:-0.02em; line-height:1.05; margin-bottom:1rem; }
-.hoof-blurb{ font-family:'Instrument Serif',serif; font-size:1.05rem; color:var(--muted);
-             max-width:60ch; line-height:1.7; margin-bottom:2.2rem; }
-.hoofstrip{ padding:4.5rem 2.5rem 1rem; }
-@media(max-width:1000px){ .hoofstrip{ padding:3rem 1.3rem 0.5rem; } }
-.hoof-row{ display:grid !important; grid-template-columns:repeat(3,1fr) !important; gap:1.2rem; max-width:100%; }
-.hoof-row figure{ margin:0 !important; min-width:0 !important; width:100% !important; max-width:100% !important; }
-.hoof-row .shot{ display:block; width:100% !important; }
-.hoof-row .shot img{ width:100% !important; aspect-ratio:4/3 !important; height:auto !important; object-fit:cover; }
-.hoof-row .cap{ margin-top:0.7rem; }
-@media(max-width:760px){ .hoof-row{ grid-template-columns:repeat(3,1fr) !important; gap:0.5rem; max-width:100%; } }
-/* cap vertical/portrait photos so they never dominate */
-.an.d2{ transition-delay:.32s; }
-
-@media(prefers-reduced-motion:reduce){
-  html{ scroll-behavior:auto; }
-  .an{ opacity:1 !important; transform:none !important; transition:none; }
-  .shot img{ transition:none; }
-}
-@media(max-width:1000px){
-  .band{ padding:4rem 1.3rem; } .part{ padding:5rem 1.3rem 0.5rem; }
-  .frames{ grid-template-columns:1fr; gap:3rem; }
-  .interlude{ grid-template-columns:1fr; gap:1.5rem; }
-  .interlude figure,.interlude .who{ grid-column:1 / -1; }
-  .interlude.right figure{ order:0; }
-  nav{ padding:1rem 1.3rem; } .hero{ padding:0 1.3rem 2.4rem; }
-  .hero-cap{ flex-direction:column; align-items:flex-start; } .hero-note{ text-align:left; }
-  footer{ padding-left:1.3rem; padding-right:1.3rem; } .pending{ margin-left:1.3rem; margin-right:1.3rem; }
-}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="logo"><span class="dot"></span>Field Notes</div>
-  <ul class="nav-links">
-    <li><a href="#spectrum">Photographs</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<div class="hero">
-  <div class="hero-img">
-    <img src="images/gz-cows.jpg" alt="Genell Zuciya standing between two ginger Highland cattle in a barn, one hand resting toward each, smiling." />
+<header class="top">
+  <p class="q" id="q" aria-hidden="true">What do you notice first?</p>
+  <div class="who">
+    <h1>Field Notes, photographs by Genell Zuciya</h1>
+    <a href="mailto:genellzuciya@gmail.com">Email</a><a href="https://www.ilovephotons.com/">Design work</a><a href="https://www.nexuslabspace.com/">Nexus Lab Space</a>
   </div>
-  <div class="grain"></div>
-  <div class="hero-cap">
-    <div>
-      <span class="hero-role">Filmmaker &middot; Documentarian &middot; Citizen Scientist</span>
-      <h1 class="hero-name">Genell<br/>Zuciya</h1>
-    </div>
-    <div class="hero-note">
-      Filmmaker &middot; Documentarian &middot; Citizen Scientist<br/>
-      People and the living world, <b>one spectrum</b><br/>
-      Sequenced by colour &darr;
-    </div>
-  </div>
-</div>
-
-
-
-<section class="hoofstrip" id="intro-mushrooms">
-<div style="margin-bottom:1rem">
-      <span style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:#FF7A33;display:block;margin-bottom:0.7rem">In the field &middot; Pacific Northwest</span>
-      <p style="font-family:'Instrument Serif',serif;font-size:1.02rem;color:#8F7F8C;max-width:60ch;line-height:1.7;margin-bottom:1.6rem"><i>Fomes fomentarius</i>, the hoof fungus &Ouml;tzi the Iceman carried to start fires &mdash; the size of a dinner plate, and the only reasonable response is to hand it to someone else and marvel.</p>
-    </div>
-    <div class="hoof-row">
-      <figure class="an">
-      <button class="shot" data-full="images/mush-1-toss.jpg" data-cap="The toss &middot; Fomes fomentarius">
-        <img src="images/mush-1-toss.jpg" loading="lazy" alt="Genell tosses a large layered hoof fungus into the air toward a laughing companion in a green forest." /></button>
-      </figure>
-      <figure class="an">
-      <button class="shot" data-full="images/mush-2-handoff.jpg" data-cap="The handoff &middot; Fomes fomentarius">
-        <img src="images/mush-2-handoff.jpg" loading="lazy" alt="Genell and another naturalist passing the large hoof fungus between them, both smiling." /></button>
-      </figure>
-      <figure class="an">
-      <button class="shot" data-full="images/mush-3-laugh.jpg" data-cap="The laugh &middot; Fomes fomentarius">
-        <img src="images/mush-3-laugh.jpg" loading="lazy" alt="Both naturalists laughing, Genell holding the hoof fungus out to show it." /></button>
-      </figure>
-    </div>
-</section>
-
-<main id="spectrum">
-  <section class="band" id="s-red">
-    <div class="band-head" style="color:#E8402E"><span class="band-chip"></span><span class="band-name">Scarlet</span><span class="band-hex">#E8402E</span></div>
-    <div class="frames">
-      <figure class="wide an">
-        <button class="shot" data-full="images/cardinal.jpg" data-cap="Red-crested cardinal &middot; Paroaria coronata">
-          <img src="images/cardinal.jpg" loading="lazy" alt="A red-crested cardinal with a scarlet head, white breast and grey wings on a vine in dappled light." /></button>
-        <span class="cap"><span class="c-name">Red-crested cardinal</span><span class="c-latin">Paroaria coronata</span>
-          <span class="c-text">The same red, an ocean away and made of feathers instead of shell. Native to <b>South America</b>, introduced in the 1930s, entirely at home now.</span>
-          <span class="c-meta">Introduced c. 1930s &middot; O&#699;ahu, Hawai&#699;i</span></span>
-      </figure>
-      <figure class="wide an">
-        <button class="shot" data-full="images/barnacles.jpg" data-cap="Gooseneck barnacles &middot; Pollicipes sp.">
-          <img src="images/barnacles.jpg" loading="lazy" alt="A dense colony of gooseneck barnacles with cream and rust-red plates on dark wet rock, sea foam below." /></button>
-        <span class="cap"><span class="c-name">Gooseneck barnacles</span><span class="c-latin">Pollicipes sp.</span>
-          <span class="c-text">They live where every wave would tear most animals off the rock. They hold on with a <b>protein cement</b> materials scientists still cannot reproduce, and feed by reaching into the water that is trying to kill them.</span>
-          <span class="c-meta">Surf zone &middot; Pacific coast</span></span>
-      </figure>
-      <figure class="tall an">
-        <button class="shot" data-full="images/doc-market.jpg" data-cap="Wet market &middot; Shanghai">
-          <img src="images/doc-market.jpg" loading="lazy" alt="A Shanghai street market: split dried fish hang above tanks of live seafood, a red menu board on the wall, a man crouched checking his phone, another walking past with a bag." /></button>
-        <span class="cap"><span class="c-name">Split fish, red menu</span>
-          <span class="c-text">A wet market threaded into a restaurant front — dried fish overhead, live tanks at the curb, the whole day's specials in <b>red and gold</b> on the wall. Everything for sale is either still moving or drying in the open air.</span>
-          <span class="c-meta">Wet market &middot; Shanghai</span></span>
-      </figure>
-      <figure class="tall an">
-        <button class="shot" data-full="images/pitcher-plant.jpg" data-cap="Purple pitcher plant &middot; Sarracenia purpurea">
-          <img src="images/pitcher-plant.jpg" loading="lazy" alt="Purple pitcher plant &middot; Sarracenia purpurea" /></button>
-        <span class="cap"><span class="c-name">The plant that eats</span><span class="c-latin">Sarracenia purpurea</span>
-          <span class="c-text">Newfoundland&rsquo;s provincial flower, and a <b>carnivore</b>. It grows in bogs so nutrient-poor that it gave up on soil and started eating animals instead &mdash; rain fills its pitcher, insects drown, enzymes do the rest. The maroon veining is a lure, drawing prey down into the trap.</span>
-          <span class="c-meta">Carnivorous &middot; bog specialist &middot; Newfoundland</span></span>
-      </figure>
-    </div>
-  </section>
-
-  <section class="band" id="s-orange">
-    <div class="band-head" style="color:#FF7A33"><span class="band-chip"></span><span class="band-name">Amber, Ochre &amp; Ginger</span><span class="band-hex">#FF7A33</span></div>
-    <div class="frames">
-      <figure class="an">
-        <button class="shot" data-full="images/orb-weaver.jpg" data-cap="Golden silk orb-weaver &middot; Nephila sp.">
-          <img src="images/orb-weaver.jpg" loading="lazy" alt="A large golden silk orb-weaver hanging in its web, long black-and-yellow legs and a patterned rust-and-cream body, backlit gold silk behind it." /></button>
-        <span class="cap"><span class="c-name">Golden silk orb-weaver</span><span class="c-latin">Nephila sp.</span>
-          <span class="c-text">Her dragline silk is, by weight, <b>tougher than Kevlar</b> — the second material in this section we cannot yet manufacture, after the barnacle&rsquo;s cement. The web can span a forest path; the gold is real, and it is structural.</span>
-          <span class="c-meta">Silk stronger than steel by weight &middot; Costa Rica</span></span>
-      </figure>
-      <figure class="tall an">
-        <button class="shot" data-full="images/globemallow-stalk.jpg" data-cap="Desert globemallow &middot; Sphaeralcea sp.">
-          <img src="images/globemallow-stalk.jpg" loading="lazy" alt="A tall globemallow stalk of apricot-orange blooms against the eroded mesa and sky of the Painted Desert." /></button>
-        <span class="cap"><span class="c-name">Desert globemallow</span><span class="c-latin">Sphaeralcea sp.</span>
-          <span class="c-text">A pioneer species — it takes the disturbed, mineral-poor ground nothing else wants, blooming on the eroded remains of a <b>Late Triassic floodplain</b>.</span>
-          <span class="c-meta">Chinle Fm. &middot; ~220 Ma &middot; Petrified Forest NP, AZ</span></span>
-      </figure>
-      <figure class="an">
-        <button class="shot" data-full="images/guinea-tailor.jpg" data-cap="Tailor &middot; Guinea, West Africa">
-          <img src="images/guinea-tailor.jpg" loading="lazy" alt="A tailor in a green t-shirt with a tape measure round his neck feeds bright wax-print fabric through a hand-cranked sewing machine against an ochre wall." /></button>
-        <span class="cap"><span class="c-name">The tailor</span>
-          <span class="c-text">A tape measure round his neck, a hand-cranked machine, and an armful of <b>wax-print cloth</b> — the whole shop the colour of the wall behind it. West African wax print carries its own language: patterns have names, and a well-chosen cloth says something the wearer means.</span>
-          <span class="c-meta">Wax-print tailor &middot; Guinea, West Africa</span></span>
-      </figure>
-      <figure class="an">
-        <button class="shot" data-full="images/myna.jpg" data-cap="Common myna &middot; Acridotheres tristis">
-          <img src="images/myna.jpg" loading="lazy" alt="A common myna, brown-bodied with a black head and bright yellow beak and eye patch, perched on a power line against a clear blue sky." /></button>
-        <span class="cap"><span class="c-name">Common myna</span><span class="c-latin">Acridotheres tristis</span>
-          <span class="c-text">Brought here in <b>1865</b> to eat armyworms in the cane fields &mdash; a biological control that worked, and then kept going. Now one of the most successful birds on earth, and sitting on our wire, watching.</span>
-          <span class="c-meta">Introduced 1865 &middot; O&#699;ahu, Hawai&#699;i</span></span>
-      </figure>
-      <figure class="tall an">
-        <button class="shot" data-full="images/highland-cow.jpg" data-cap="Highland cow &middot; Bos taurus taurus">
-          <img src="images/highland-cow.jpg" loading="lazy" alt="A ginger Highland cow with long horns and a heavy fringe over its eyes in a green Scottish field." /></button>
-        <span class="cap"><span class="c-name">Highland cow</span><span class="c-latin">Bos taurus taurus</span>
-          <span class="c-text">The same ginger, half a planet away, doing a different job. The fringe is a <b>double coat</b> — an oily outer layer that sheds the rain, a downy one beneath that holds the heat. Everything about the animal is an answer to Scottish weather.</span>
-          <span class="c-meta">Native breed &middot; Jedburgh, Scottish Borders</span></span>
-      </figure>
-      <figure class="an">
-        <button class="shot" data-full="images/andes-cattle.jpg" data-cap="Criollo cattle &middot; Peruvian Andes">
-          <img src="images/andes-cattle.jpg" loading="lazy" alt="Two criollo cattle, one brown-and-white with horns and one pale tan, standing on a green Andean hillside above a still lake." /></button>
-        <span class="cap"><span class="c-name">Criollo cattle, high country</span><span class="c-latin">Bos taurus</span>
-          <span class="c-text">The third working cattle on this page — after the Hawaiian <i>paniolo</i> herds and the Scottish Highlands. These are <b>criollo</b>, descended from the first cattle the Spanish brought to the Americas, now bred five centuries into the thin air of the <b>high Andes</b>.</span>
-          <span class="c-meta">Criollo &middot; high-altitude &middot; Peru</span></span>
-      </figure>
-    </div>
-  </section>
-
-  <section class="band" id="s-green">
-    <div class="band-head" style="color:#8FBF3C"><span class="band-chip"></span><span class="band-name">Green</span><span class="band-hex">#8FBF3C</span></div>
-    <div class="frames">
-      <figure class="an">
-        <button class="shot" data-full="images/hummingbird.jpg" data-cap="Hummingbird &middot; Costa Rica">
-          <img src="images/hummingbird.jpg" loading="lazy" alt="A hummingbird with iridescent green and blue plumage perched on a mossy branch, its long black bill lifted." /></button>
-        <span class="cap"><span class="c-name">A trick of the light</span><span class="c-latin">Trochilidae</span>
-          <span class="c-text">This green is not pigment. It is <b>structural colour</b> — microscopic layers in the feather that interfere with light, the same physics as a soap bubble or an oil slick. Turn the bird and the colour moves. The feather is not coloured; it is <i>engineered</i>.</span>
-          <span class="c-meta">Cloud forest &middot; Costa Rica</span></span>
-      </figure>
-
-      <figure class="an">
-        <button class="shot" data-full="images/swordbill.jpg" data-cap="Sword-billed hummingbird &middot; Ensifera ensifera">
-          <img src="images/swordbill.jpg" loading="lazy" alt="A sword-billed hummingbird perched on a thin branch, its bill longer than its whole body pointing up to the sky, green iridescent plumage against a soft green background with pink blossoms." /></button>
-        <span class="cap"><span class="c-name">The one with the sword</span><span class="c-latin">Ensifera ensifera</span>
-          <span class="c-text">The only bird on earth whose <b>bill is longer than its body</b>. It co-evolved with a single long tubular passionflower no other pollinator can reach &mdash; a private key to a private lock. At rest it must hold the bill pointed almost straight up, just to balance the weight of its own tool.</span>
-          <span class="c-meta">Longest bill-to-body ratio of any bird &middot; Peru</span></span>
-      </figure>
-      <figure>
-          <button class="shot" data-full="images/gz-rainforest.jpg" data-cap="Genell Zuciya &middot; Costa Rica">
-            <img src="images/gz-rainforest.jpg" loading="lazy" alt="Genell Zuciya smiling on a rainforest trail beside a huge buttressed tree, binoculars around her neck, a field folder in hand." /></button>
-        </figure>
-    </div>
-  </section>
-
-  <section class="band" id="s-bone">
-    <div class="band-head" style="color:#F4F0EA"><span class="band-chip"></span><span class="band-name">Bone</span><span class="band-hex">#F4F0EA</span></div>
-    <div class="frames">
-      <figure class="an">
-        <button class="shot" data-full="images/hi-cattle.jpg" data-cap="Pasture cattle &middot; Hawai&#699;i">
-          <img src="images/hi-cattle.jpg" loading="lazy" alt="A pale cream cow lying in green pasture under trees, black cattle nearby, palms and a thatched hut behind." /></button>
-        <span class="cap"><span class="c-name">The reason the egrets came</span><span class="c-latin">Bos taurus</span>
-          <span class="c-text">Cattle reached these islands in <b>1793</b>, a gift to Kamehameha I. A royal kapu protected them, so they multiplied into feral herds — and Mexican vaqueros were brought in to manage them. The <i>paniolo</i> were working cattle in Hawai&#699;i before the American cowboy existed.</span>
-          <span class="c-meta">Introduced 1793 &middot; paniolo country &middot; O&#699;ahu, Hawai&#699;i</span></span>
-      </figure>
-      <figure class="an">
-        <button class="shot" data-full="images/egret.jpg" data-cap="Cattle egret &middot; Bubulcus ibis">
-          <img src="images/egret.jpg" loading="lazy" alt="A white cattle egret with buff crown plumes in bright green grass, its orange-red bill catching the light." /></button>
-        <span class="cap"><span class="c-name">Cattle egret</span><span class="c-latin">Bubulcus ibis</span>
-          <span class="c-text">Released in <b>1959</b> to eat the flies off the cattle above — the same bargain the islands made with the myna a century earlier. It follows livestock for a living: hooves stir the grass, insects jump, the egret is already there.</span>
-          <span class="c-meta">Introduced 1959 &middot; pest control &middot; O&#699;ahu, Hawai&#699;i</span></span>
-      </figure>
-            <figure class="tall an">
-        <button class="shot" data-full="images/hermit-crab.jpg" data-cap="Land hermit crab &middot; Coenobita sp.">
-          <img src="images/hermit-crab.jpg" loading="lazy" alt="A land hermit crab in a striped borrowed snail shell, clinging to the fibrous trunk of a palm." /></button>
-        <span class="cap"><span class="c-name">Land hermit crab</span><span class="c-latin">Coenobita sp.</span>
-          <span class="c-text">It grew no shell of its own — it <b>wears another animal&rsquo;s</b>, and trades up as it grows. On a Costa Rican coast the crabs line up by size to swap shells in sequence, the neatest recycling economy on the beach.</span>
-          <span class="c-meta">Borrowed shell &middot; vacancy chain &middot; Costa Rica</span></span>
-      </figure>
-    </div>
-  </section>
-
-  <section class="band" id="s-slate">
-    <div class="band-head" style="color:#8A97A6"><span class="band-chip"></span><span class="band-name">Slate</span><span class="band-hex">#8A97A6</span></div>
-    <div class="frames">
-            <figure class="pano wide an">
-        <button class="shot" data-full="images/anole.jpg" data-cap="Anole &middot; Anolis sp.">
-          <img src="images/anole.jpg" loading="lazy" alt="A grey-brown anole lizard clinging to a weathered wooden post, head lowered, its mottled scales a near-perfect match for the greyed wood grain." /></button>
-        <span class="cap"><span class="c-name">Hiding in plain sight</span><span class="c-latin">Anolis sp.</span>
-          <span class="c-text">An anole colour-matched to weathered wood so precisely it nearly disappears. Anoles can shift shade with temperature and mood, and males flash a bright throat-fan to signal &mdash; a creature that is either <b>invisible or unmissable</b>, depending on what it needs to be.</span>
-          <span class="c-meta">Camouflage &middot; Hawai&#699;i</span></span>
-      </figure>
-      <figure class="wide an">
-        <button class="shot" data-full="images/doc-street.jpg" data-cap="Lane life &middot; Xinchang">
-          <img src="images/doc-street.jpg" loading="lazy" alt="An old lane in Xinchang: a woman sews at a machine in a doorway while an older woman in a green headscarf sits outside laughing, red and gold shop signs above." /></button>
-        <span class="cap"><span class="c-name">The seamstress and the laugh</span>
-          <span class="c-text">Two generations of a lane, a few feet apart — one at the sewing machine in the dark of the shop, one in the sun outside, <b>caught mid-laugh</b>. The work and the rest, in one frame.</span>
-          <span class="c-meta">Old town lane &middot; Xinchang</span></span>
-      </figure>
-      <figure class="wide an">
-        <button class="shot" data-full="images/guinea-barber.jpg" data-cap="Barbershop &middot; Guinea, West Africa">
-          <img src="images/guinea-barber.jpg" loading="lazy" alt="An open-air barbershop: one man waits in the foreground while a barber clippers another man&rsquo;s head, a hand-painted mirror and price list on the wall behind." /></button>
-        <span class="cap"><span class="c-name">Sow Coiffure</span>
-          <span class="c-text">The prices are painted straight onto the mirror frame &mdash; <i>barbe 1500, coiffure 2500</i>. An open-air shop, a single pair of clippers, and a steady line of men waiting their turn in the shade.</span>
-          <span class="c-meta">Street barbershop &middot; Guinea, West Africa</span></span>
-      </figure>
-    </div>
-  </section>
-
-      <!-- BLUE -->
-  <section class="band" id="s-blue">
-    <div class="band-head" style="color:#5B93DB"><span class="band-chip"></span><span class="band-name">Blue</span><span class="band-hex">#5B93DB</span></div>
-    <div class="frames">
-      <figure class="pano an">
-        <button class="shot" data-full="images/nl-folded-rock.jpg" data-cap="Folded rock &middot; Newfoundland coast">
-          <img src="images/nl-folded-rock.jpg" loading="lazy" alt="Folded rock &middot; Newfoundland coast" /></button>
-        <span class="cap"><span class="c-name">Deep time, folded</span>
-          <span class="c-text">The grey rock in the foreground was once <b>flat layers of seabed</b>, bent into these swirls by the slow collision of continents. What looks like frozen liquid is stone that flowed &mdash; given enough pressure and enough time, rock behaves like taffy.</span>
-          <span class="c-meta">Deformed strata &middot; tectonic folding &middot; Newfoundland</span></span>
-      </figure>
-      <figure class="tall an">
-        <button class="shot" data-full="images/nl-boulders.jpg" data-cap="White boulders &middot; Newfoundland">
-          <img src="images/nl-boulders.jpg" loading="lazy" alt="White boulders &middot; Newfoundland" /></button>
-        <span class="cap"><span class="c-name">Rounded by the sea</span>
-          <span class="c-text">Pale boulders worn smooth on a Newfoundland shore, a fishing village strung along the far side of the water. The sea rounds everything it touches, slowly.</span>
-          <span class="c-meta">Wave-rounded &middot; Newfoundland</span></span>
-      </figure>
-      <figure class="pano an">
-        <button class="shot" data-full="images/nl-bay.jpg" data-cap="Bay and village &middot; Newfoundland">
-          <img src="images/nl-bay.jpg" loading="lazy" alt="Bay and village &middot; Newfoundland" /></button>
-        <span class="cap"><span class="c-name">The village across the water</span>
-          <span class="c-text">A clear northern day on the Gulf of St. Lawrence &mdash; rock, water, sky, and a line of houses that have weathered a great many of these summers and the winters between them.</span>
-          <span class="c-meta">Coastal outport &middot; Newfoundland</span></span>
-      </figure>
-      <figure class="pano an">
-        <button class="shot" data-full="images/nl-cobble-beach.jpg" data-cap="Cobble beach &middot; Newfoundland">
-          <img src="images/nl-cobble-beach.jpg" loading="lazy" alt="Cobble beach &middot; Newfoundland" /></button>
-        <span class="cap"><span class="c-name">Where the cliff comes down</span>
-          <span class="c-text">A folded cliff meets a beach of red-brown cobbles it has been shedding for millennia. The rock above is the source; the stones below are its future, one storm at a time.</span>
-          <span class="c-meta">Cobble beach &middot; eroding cliff &middot; Newfoundland</span></span>
-      </figure>
-    </div>
-  </section>
-
-<section class="band" id="s-magenta">
-    <div class="band-head" style="color:#C94FD8"><span class="band-chip"></span><span class="band-name">Purple &amp; Magenta</span><span class="band-hex">#C94FD8</span></div>
-    <div class="frames">
-      <figure class="tall an">
-        <button class="shot" data-full="images/fireweed-grosmorne.jpg" data-cap="Fireweed &amp; the Tablelands &middot; Gros Morne">
-          <img src="images/fireweed-grosmorne.jpg" loading="lazy" alt="Fireweed &amp; the Tablelands &middot; Gros Morne" /></button>
-        <span class="cap"><span class="c-name">First after fire</span><span class="c-latin">Chamerion angustifolium</span>
-          <span class="c-text">Fireweed &mdash; named for how it <b>rushes into burned ground</b>, the first colour back after a fire or a clear-cut. Behind it stand the Tablelands of Gros Morne: flat-topped mountains of the Earth&rsquo;s <i>mantle</i>, rock from deep beneath the crust, shoved to the surface half a billion years ago.</span>
-          <span class="c-meta">Fire-follower &middot; Tablelands mantle rock &middot; Gros Morne, Newfoundland</span></span>
-      </figure>
-
-      <figure class="tall an">
-        <button class="shot" data-full="images/foxglove.jpg" data-cap="Foxglove &middot; Digitalis purpurea">
-          <img src="images/foxglove.jpg" loading="lazy" alt="A foxglove stalk of magenta buds and green sepals against a soft green hillside." /></button>
-        <span class="cap"><span class="c-name">Foxglove</span><span class="c-latin">Digitalis purpurea</span>
-          <span class="c-text">The spotted throats are <b>runway lights</b> — nectar guides that steer a bumblebee to the back of the bell, where it must brush the anthers to get paid. The plant is also lethal, and it is heart medicine: digitalis slows and strengthens a failing heartbeat. Poison and cure, separated only by dose.</span>
-          <span class="c-meta">Cardiac glycosides &middot; bee-pollinated &middot; on the road to Loch Ness</span></span>
-      </figure>
-    </div>
-  </section>
-
+</header>
+<main class="wall" id="wall">
+<a class="p" id="p-hummingbird" href="images/hummingbird.jpg" data-r="1.4996" data-c="#9FD13B" style="--r:1.4996">
+<img src="thumbs/hummingbird.webp" width="840" height="560" alt="A hummingbird with iridescent green and blue plumage perched on a mossy branch, its long black bill lifted.">
+<span class="d"><b>Is this bird green?</b><strong>Hummingbird</strong><i lang="la">Trochilidae</i><span class="t">There is no green pigment here. Microscopic layers in each feather interfere with light, and green is what comes back to you. Turn the bird and the color moves.</span><span class="w">Costa Rica</span></span></a>
+<a class="p" id="p-globemallow-stalk" href="images/globemallow-stalk.jpg" data-r="0.6667" data-c="#FF9A5C" style="--r:0.6667">
+<img src="thumbs/globemallow-stalk.webp" width="373" height="560" alt="A tall globemallow stalk of apricot-orange blooms against the eroded mesa and sky of the Painted Desert.">
+<span class="d"><b>Who goes first into damaged ground?</b><strong>Desert globemallow</strong><i lang="la">Sphaeralcea sp.</i><span class="t">A pioneer species. It takes the disturbed, mineral-poor ground that other plants leave alone, and blooms on the eroded remains of a Late Triassic floodplain.</span><span class="w">Petrified Forest National Park, Arizona</span></span></a>
+<a class="p" id="p-orb-weaver" href="images/orb-weaver.jpg" data-r="1.4995" data-c="#E6E24A" style="--r:1.4995">
+<img src="thumbs/orb-weaver.webp" width="840" height="560" alt="A large golden silk orb-weaver hanging in its web, long black-and-yellow legs and a patterned rust-and-cream body, backlit gold silk behind it.">
+<span class="d"><b>What could you build from your own body?</b><strong>Golden silk orb-weaver</strong><i lang="la">Nephila sp.</i><span class="t">Weight for weight, her dragline silk is tougher than Kevlar. A web can span a forest path, and the gold color is real.</span><span class="w">Costa Rica</span></span></a>
+<a class="p" id="p-nl-folded-rock" href="images/nl-folded-rock.jpg" data-r="2.0438" data-c="#8FB8EA" style="--r:2.0438">
+<img src="thumbs/nl-folded-rock.webp" width="1145" height="560" alt="Folded rock · Newfoundland coast">
+<span class="d"><b>Can stone flow?</b><strong>Folded rock</strong><span class="t">The gray rock in the foreground was once flat layers of seabed. The slow collision of continents bent it into these swirls. With enough pressure and enough time, solid rock can fold.</span><span class="w">Newfoundland</span></span></a>
+<a class="p" id="p-hermit-crab" href="images/hermit-crab.jpg" data-r="0.6669" data-c="#D9A877" style="--r:0.6669">
+<img src="thumbs/hermit-crab.webp" width="373" height="560" alt="A land hermit crab in a striped borrowed snail shell, clinging to the fibrous trunk of a palm.">
+<span class="d"><b>What have you outgrown?</b><strong>Land hermit crab</strong><i lang="la">Coenobita sp.</i><span class="t">It wears a shell that another animal made, and trades up as it grows. Crabs will line up by size and swap shells in sequence.</span><span class="w">Costa Rica</span></span></a>
+<a class="p" id="p-myna" href="images/myna.jpg" data-r="0.9525" data-c="#6FA5EE" style="--r:0.9525">
+<img src="thumbs/myna.webp" width="533" height="560" alt="A common myna, brown-bodied with a black head and bright yellow beak and eye patch, perched on a power line against a clear blue sky.">
+<span class="d"><b>What happens when a solution keeps going?</b><strong>Common myna</strong><i lang="la">Acridotheres tristis</i><span class="t">Brought here in 1865 to eat armyworms in the cane fields. It worked, and then it kept going.</span><span class="w">Oʻahu, Hawaiʻi</span></span></a>
+<a class="p" id="p-fireweed-grosmorne" href="images/fireweed-grosmorne.jpg" data-r="0.7500" data-c="#D79BE0" style="--r:0.7500">
+<img src="thumbs/fireweed-grosmorne.webp" width="420" height="560" alt="Fireweed &amp; the Tablelands · Gros Morne">
+<span class="d"><b>What comes back first?</b><strong>Fireweed</strong><i lang="la">Chamerion angustifolium</i><span class="t">Named for how it rushes into burned ground, among the first colors back after a fire. Behind it stand the Tablelands, rock from the Earth’s mantle that was pushed up to the surface.</span><span class="w">Gros Morne, Newfoundland</span></span></a>
+<a class="p" id="p-guinea-tailor" href="images/guinea-tailor.jpg" data-r="1.5030" data-c="#FF9A1F" style="--r:1.5030">
+<img src="thumbs/guinea-tailor.webp" width="842" height="560" alt="A tailor in a green t-shirt with a tape measure round his neck feeds bright wax-print fabric through a hand-cranked sewing machine against an ochre wall.">
+<span class="d"><b>What does your cloth say about you?</b><strong>The tailor</strong><span class="t">A tape measure round his neck, a hand-cranked machine and an armful of wax-print cloth. The patterns have names, and a well-chosen cloth says something the wearer means.</span><span class="w">Guinea, West Africa</span></span></a>
+<a class="p" id="p-barnacles" href="images/barnacles.jpg" data-r="1.5000" data-c="#FF8264" style="--r:1.5000">
+<img src="thumbs/barnacles.webp" width="840" height="560" alt="A dense colony of gooseneck barnacles with cream and rust-red plates on dark wet rock, sea foam below.">
+<span class="d"><b>How do you hold on when everything pulls?</b><strong>Gooseneck barnacles</strong><i lang="la">Pollicipes sp.</i><span class="t">They live where waves would tear most animals off the rock. They hold on with a protein cement, and feed by reaching into the same water.</span><span class="w">Pacific coast</span></span></a>
+<a class="p" id="p-swordbill" href="images/swordbill.jpg" data-r="1.5000" data-c="#7FD08A" style="--r:1.5000">
+<img src="thumbs/swordbill.webp" width="840" height="560" alt="A sword-billed hummingbird perched on a thin branch, its bill longer than its whole body pointing up to the sky, green iridescent plumage against a soft green background with pink blossoms.">
+<span class="d"><b>What would you give up to reach one flower?</b><strong>Sword-billed hummingbird</strong><i lang="la">Ensifera ensifera</i><span class="t">The only bird with a bill longer than its body. It feeds from long, tubular passionflowers that few others can reach. At rest it holds the bill tilted up to balance the weight.</span><span class="w">Peru</span></span></a>
+<a class="p" id="p-foxglove" href="images/foxglove.jpg" data-r="0.6667" data-c="#F07BD2" style="--r:0.6667">
+<img src="thumbs/foxglove.webp" width="373" height="560" alt="A foxglove stalk of magenta buds and green sepals against a soft green hillside.">
+<span class="d"><b>When does a cure become a poison?</b><strong>Foxglove</strong><i lang="la">Digitalis purpurea</i><span class="t">The spots guide a bumblebee to the back of the bell. The plant can kill, and it is also the source of a heart medicine. The difference is the dose.</span><span class="w">On the road to Loch Ness, Scotland</span></span></a>
+<a class="p" id="p-anole" href="images/anole.jpg" data-r="2.0436" data-c="#B9B3A6" style="--r:2.0436">
+<img src="thumbs/anole.webp" width="1144" height="560" alt="A grey-brown anole lizard clinging to a weathered wooden post, head lowered, its mottled scales a near-perfect match for the greyed wood grain.">
+<span class="d"><b>What did you miss the first time?</b><strong>Anole</strong><i lang="la">Anolis sp.</i><span class="t">Matched to weathered wood so closely that it nearly disappears. Males also flash a bright throat fan to signal. It can be hidden or impossible to miss.</span><span class="w">Hawaiʻi</span></span></a>
+<a class="p" id="p-cardinal" href="images/cardinal.jpg" data-r="1.5004" data-c="#FF6A52" style="--r:1.5004">
+<img src="thumbs/cardinal.webp" width="840" height="560" alt="A red-crested cardinal with a scarlet head, white breast and grey wings on a vine in dappled light.">
+<span class="d"><b>When does a newcomer become a local?</b><strong>Red-crested cardinal</strong><i lang="la">Paroaria coronata</i><span class="t">Native to South America, introduced to Hawaiʻi around the 1930s, and at home there now.</span><span class="w">Oʻahu, Hawaiʻi</span></span></a>
+<a class="p" id="p-mush-1-toss" href="images/mush-1-toss.jpg" data-r="1.3333" data-c="#8CC7A1" style="--r:1.3333">
+<img src="thumbs/mush-1-toss.webp" width="747" height="560" alt="Genell tosses a large layered hoof fungus into the air toward a laughing companion in a green forest.">
+<span class="d"><b>When did you last pass on a discovery?</b><strong>The toss</strong><i lang="la">Fomes fomentarius</i><span class="t">A hoof fungus the size of a dinner plate. The only reasonable response is to hand it to someone else.</span><span class="w">Pacific Northwest</span></span></a>
+<a class="p" id="p-mush-2-handoff" href="images/mush-2-handoff.jpg" data-r="1.3333" data-c="#8CC7A1" style="--r:1.3333">
+<img src="thumbs/mush-2-handoff.webp" width="747" height="560" alt="Genell and another naturalist passing the large hoof fungus between them, both smiling.">
+<span class="d"><b>What would you carry to start a fire?</b><strong>The handoff</strong><i lang="la">Fomes fomentarius</i><span class="t">Ötzi the Iceman carried this fungus more than 5,000 years ago. It is good tinder.</span><span class="w">Pacific Northwest</span></span></a>
+<a class="p" id="p-mush-3-laugh" href="images/mush-3-laugh.jpg" data-r="1.3333" data-c="#8CC7A1" style="--r:1.3333">
+<img src="thumbs/mush-3-laugh.webp" width="747" height="560" alt="Both naturalists laughing, Genell holding the hoof fungus out to show it.">
+<span class="d"><b>When did nature last make you laugh?</b><strong>The laugh</strong><i lang="la">Fomes fomentarius</i><span class="t">Two naturalists, one very large fungus.</span><span class="w">Pacific Northwest</span></span></a>
+<a class="p" id="p-nl-boulders" href="images/nl-boulders.jpg" data-r="0.7500" data-c="#7FA6E8" style="--r:0.7500">
+<img src="thumbs/nl-boulders.webp" width="420" height="560" alt="White boulders · Newfoundland">
+<span class="d"><b>What wears you smooth?</b><strong>White boulders</strong><span class="t">Pale boulders worn smooth on the shore, with a fishing village strung along the far side of the water.</span><span class="w">Newfoundland</span></span></a>
+<a class="p" id="p-doc-street" href="images/doc-street.jpg" data-r="1.5063" data-c="#C9A98C" style="--r:1.5063">
+<img src="thumbs/doc-street.webp" width="844" height="560" alt="An old lane in Xinchang: a woman sews at a machine in a doorway while an older woman in a green headscarf sits outside laughing, red and gold shop signs above.">
+<span class="d"><b>What does rest look like beside work?</b><strong>The seamstress and the laugh</strong><span class="t">Two people in one lane, a few feet apart. One is at the sewing machine in the dark of the shop. The other sits outside, caught mid-laugh.</span><span class="w">Xinchang, China</span></span></a>
+<a class="p" id="p-pitcher-plant" href="images/pitcher-plant.jpg" data-r="0.7500" data-c="#E8907A" style="--r:0.7500">
+<img src="thumbs/pitcher-plant.webp" width="420" height="560" alt="Purple pitcher plant · Sarracenia purpurea">
+<span class="d"><b>What do you do when the ground gives you nothing?</b><strong>Purple pitcher plant</strong><i lang="la">Sarracenia purpurea</i><span class="t">It grows in bogs with very few nutrients, so it gets them from insects. Rain fills the pitcher and insects drown inside.</span><span class="w">Newfoundland</span></span></a>
+<a class="p" id="p-nl-cobble-beach" href="images/nl-cobble-beach.jpg" data-r="2.0438" data-c="#9DB9D6" style="--r:2.0438">
+<img src="thumbs/nl-cobble-beach.webp" width="1145" height="560" alt="Cobble beach · Newfoundland">
+<span class="d"><b>What is this cliff becoming?</b><strong>Cobble beach</strong><span class="t">A folded cliff meets the beach of cobbles it has been shedding. The rock above is the source of the stones below.</span><span class="w">Newfoundland</span></span></a>
+<a class="p" id="p-guinea-barber" href="images/guinea-barber.jpg" data-r="1.5030" data-c="#E9C9A0" style="--r:1.5030">
+<img src="thumbs/guinea-barber.webp" width="842" height="560" alt="An open-air barbershop: one man waits in the foreground while a barber clippers another man’s head, a hand-painted mirror and price list on the wall behind.">
+<span class="d"><b>Where do people near you wait together?</b><strong>Sow Coiffure</strong><span class="t">The prices are painted straight onto the mirror frame: barbe 1500, coiffure 2500. An open-air shop, a single pair of clippers, and people waiting their turn in the shade.</span><span class="w">Guinea, West Africa</span></span></a>
+<a class="p" id="p-gz-rainforest" href="images/gz-rainforest.jpg" data-r="1.3333" data-c="#A6CF6B" style="--r:1.3333">
+<img src="thumbs/gz-rainforest.webp" width="747" height="560" alt="Genell Zuciya smiling on a rainforest trail beside a huge buttressed tree, binoculars around her neck, a field folder in hand.">
+<span class="d"><b>What would you look for here?</b><strong>Genell on the trail</strong><span class="t">Binoculars, a field folder and a buttressed tree.</span><span class="w">Costa Rica</span></span></a>
+<a class="p" id="p-egret" href="images/egret.jpg" data-r="1.5004" data-c="#F1C9B0" style="--r:1.5004">
+<img src="thumbs/egret.webp" width="840" height="560" alt="A white cattle egret with buff crown plumes in bright green grass, its orange-red bill catching the light.">
+<span class="d"><b>Who benefits when you move?</b><strong>Cattle egret</strong><i lang="la">Bubulcus ibis</i><span class="t">Released in 1959 to eat the flies around cattle. Hooves stir the grass, insects jump, and the egret is already there.</span><span class="w">Oʻahu, Hawaiʻi</span></span></a>
+<a class="p" id="p-hi-cattle" href="images/hi-cattle.jpg" data-r="1.5000" data-c="#B5D08A" style="--r:1.5000">
+<img src="thumbs/hi-cattle.webp" width="840" height="560" alt="A pale cream cow lying in green pasture under trees, black cattle nearby, palms and a thatched hut behind.">
+<span class="d"><b>Who worked cattle here first?</b><strong>Pasture cattle</strong><i lang="la">Bos taurus</i><span class="t">Cattle reached these islands in 1793 as a gift to Kamehameha I. Protected by a royal kapu, they multiplied into feral herds, and Mexican vaqueros came to help manage them. Hawaiʻi’s own cowboys are the paniolo.</span><span class="w">Oʻahu, Hawaiʻi</span></span></a>
+<a class="p" id="p-doc-market" href="images/doc-market.jpg" data-r="0.6644" data-c="#FF7F66" style="--r:0.6644">
+<img src="thumbs/doc-market.webp" width="372" height="560" alt="A Shanghai street market: split dried fish hang above tanks of live seafood, a red menu board on the wall, a man crouched checking his phone, another walking past with a bag.">
+<span class="d"><b>How far is your food from where it lived?</b><strong>Split fish, red menu</strong><span class="t">Dried fish overhead, live tanks at the curb, and the day’s specials in red and gold on the wall.</span><span class="w">Shanghai, China</span></span></a>
+<a class="p" id="p-highland-cow" href="images/highland-cow.jpg" data-r="0.6667" data-c="#F0A060" style="--r:0.6667">
+<img src="thumbs/highland-cow.webp" width="373" height="560" alt="A ginger Highland cow with long horns and a heavy fringe over its eyes in a green Scottish field.">
+<span class="d"><b>What is your coat for?</b><strong>Highland cow</strong><i lang="la">Bos taurus taurus</i><span class="t">A double coat: an oily outer layer that sheds the rain, and a downy one beneath that holds the heat.</span><span class="w">Jedburgh, Scottish Borders</span></span></a>
+<a class="p" id="p-nl-bay" href="images/nl-bay.jpg" data-r="2.0438" data-c="#86AEE6" style="--r:2.0438">
+<img src="thumbs/nl-bay.webp" width="1145" height="560" alt="Bay and village · Newfoundland">
+<span class="d"><b>What stays when the weather doesn’t?</b><strong>The village across the water</strong><span class="t">A clear northern day: rock, water, sky, and a line of houses that have weathered many winters.</span><span class="w">Gulf of St. Lawrence, Newfoundland</span></span></a>
+<a class="p" id="p-gz-cows" href="images/gz-cows.jpg" data-r="1.5007" data-c="#E9A06C" style="--r:1.5007">
+<img src="thumbs/gz-cows.webp" width="840" height="560" alt="Genell Zuciya standing between two ginger Highland cattle in a barn, one hand resting toward each, smiling.">
+<span class="d"><b>Who is watching whom?</b><strong>Genell with Highland cattle</strong><i lang="la">Bos taurus taurus</i><span class="t">Genell Zuciya in the barn, one hand out to each side.</span><span class="w"></span></span></a>
+<a class="p" id="p-andes-cattle" href="images/andes-cattle.jpg" data-r="1.5009" data-c="#D8B48E" style="--r:1.5009">
+<img src="thumbs/andes-cattle.webp" width="841" height="560" alt="Two criollo cattle, one brown-and-white with horns and one pale tan, standing on a green Andean hillside above a still lake.">
+<span class="d"><b>What would five centuries of thin air change?</b><strong>Criollo cattle</strong><i lang="la">Bos taurus</i><span class="t">Descended from the first cattle the Spanish brought to the Americas, and bred for generations in high country.</span><span class="w">High Andes, Peru</span></span></a>
 </main>
-
-<!-- Hidden until ready
-<div class="pending an">
-  <h2>Nova Scotia &amp; Newfoundland</h2>
-  <p>In process</p>
-</div>
--->
-
-<footer id="contact">
-  <div class="links">
-    <a class="btn btn-solid" href="mailto:genellzuciya@gmail.com">Email</a>
-    <a class="btn" href="https://www.ilovephotons.com/" target="_blank" rel="noopener">Design Work</a>
-    <a class="btn" href="https://www.nexuslabspace.com/" target="_blank" rel="noopener">Nexus Lab Space</a>
+<dialog id="dlg" aria-labelledby="dq">
+  <div class="v">
+    <figure><img id="di" alt=""></figure>
+    <div class="s">
+      <h2 id="dq"></h2>
+      <h3 id="dn"></h3><em id="dl" lang="la"></em>
+      <p id="dt"></p><p class="pl" id="dp"></p>
+      <div class="b"><button id="prev">Previous</button><button id="next">Next</button><button class="x" id="close">Close</button></div>
+    </div>
   </div>
-  <div class="copy">&copy; 2026 Genell Zuciya &middot; New Mexico</div>
-</footer>
-
-<div class="lb" id="lb">
-  <button class="lb-close" id="lbClose" aria-label="Close image">&#10005;</button>
-  <img id="lbImg" src="" alt="" />
-  <div class="lb-cap" id="lbCap"></div>
-</div>
-
+</dialog>
 <script>
-var io = new IntersectionObserver(function(es){
-  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold:0.12, rootMargin:'0px 0px -50px 0px' });
-document.querySelectorAll('.an').forEach(function(el){ io.observe(el); });
+(function(){
+var $=function(i){return document.getElementById(i)},root=document.documentElement,wall=$('wall'),q=$('q'),dlg=$('dlg');
+var ps=[].slice.call(wall.querySelectorAll('.p')),R=ps.map(function(p){return +p.dataset.r}),base=q.textContent,G=3;
+// If the thumbs folder is missing, fall back to the full-size photo.
+ps.forEach(function(p){var i=p.querySelector('img');i.onerror=function(){i.onerror=null;i.src=p.getAttribute('href')};if(i.complete&&!i.naturalWidth)i.onerror()});
 
-var COLORS = { 's-red':'#E8402E','s-orange':'#FF7A33','s-green':'#8FBF3C','s-bone':'#F4F0EA','s-slate':'#8A97A6','s-blue':'#5B93DB','s-magenta':'#C94FD8' };
-var spy = new IntersectionObserver(function(es){
-  es.forEach(function(e){
-    if(e.isIntersecting){ document.documentElement.style.setProperty('--accent', COLORS[e.target.id]); }
-  });
-}, { threshold:0.4 });
-Object.keys(COLORS).forEach(function(id){ var el=document.getElementById(id); if(el) spy.observe(el); });
+// Justified rows. rowsFor finds the breaks closest to a target height.
+function rowsFor(W,t){
+  var n=R.length,best=[0],from=[0],i,j;
+  for(i=1;i<=n;i++){best[i]=Infinity;var s=0;
+    for(j=i-1;j>=0&&i-j<=14;j--){s+=R[j];var h=(W-G*(i-j-1))/s,c=best[j]+Math.pow(Math.log(h/t),2)*(i-j);if(c<best[i]){best[i]=c;from[i]=j}}}
+  var out=[];for(i=n;i>0;i=from[i]){var a=from[i],w=0;for(j=a;j<i;j++)w+=R[j];out.unshift({a:a,b:i,s:w,h:(W-G*(i-a-1))/w})}
+  return out;
+}
+function total(r){return r.reduce(function(s,x){return s+x.h},0)+G*(r.length-1)}
+function lay(){
+  var W=root.clientWidth,H=window.innerHeight-wall.getBoundingClientRect().top-window.scrollY,rows,k=1;
+  if(W>820&&H>420){
+    var bd=Infinity;
+    for(var t=90;t<420;t+=6){var r=rowsFor(W,t),d=Math.abs(Math.log(total(r)/H));if(d<bd){bd=d;rows=r}}
+    k=(H-G*(rows.length-1))/(total(rows)-G*(rows.length-1));
+    if(k<.86||k>1.16)k=1;               // only a slight crop is allowed to fill the screen
+    if(rows.some(function(x){return x.h*k<110})){rows=rowsFor(W,150);k=1}
+  }else rows=rowsFor(W,W>820?170:Math.max(118,W*.31));
+  rows.forEach(function(r){var used=0;for(var i=r.a;i<r.b;i++){
+    var w=i===r.b-1?W-used:Math.floor(R[i]*r.h);used+=w+G;ps[i].style.width=w+'px';ps[i].style.height=Math.floor(r.h*k)+'px'}});
+  wall.classList.add('set');
+}
+lay();var W0=root.clientWidth;if(root.clientWidth!==W0)lay();
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(root.clientWidth!==W0||root.clientWidth>820){W0=root.clientWidth;lay()}},80)});
+if(document.fonts)document.fonts.ready.then(lay);
 
-var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'),
-    lbCap=document.getElementById('lbCap'), lbClose=document.getElementById('lbClose'), last=null;
-function openLb(b){ last=b; lbImg.src=b.dataset.full; lbImg.alt=b.querySelector('img').alt;
-  lbCap.textContent=b.dataset.cap||''; lb.classList.add('open'); document.body.style.overflow='hidden'; lbClose.focus(); }
-function closeLb(){ lb.classList.remove('open'); lbImg.src=''; document.body.style.overflow=''; if(last) last.focus(); }
-document.querySelectorAll('.shot').forEach(function(b){ b.addEventListener('click', function(){ openLb(b); }); });
-lb.addEventListener('click', closeLb);
-document.addEventListener('keydown', function(e){ if(e.key==='Escape' && lb.classList.contains('open')) closeLb(); });
+var cur=-1;
+function point(i){
+  if(cur>-1)ps[cur].classList.remove('cur');cur=i;
+  if(i<0){wall.classList.remove('on');q.textContent=base;root.style.removeProperty('--c');return}
+  ps[i].classList.add('cur');wall.classList.add('on');q.textContent=ps[i].querySelector('b').textContent;root.style.setProperty('--c',ps[i].dataset.c);
+}
+if(matchMedia('(hover:hover)').matches){
+  wall.addEventListener('mouseover',function(e){var p=e.target.closest('.p');if(p&&!dlg.open)point(ps.indexOf(p))});
+  wall.addEventListener('mouseleave',function(){if(!dlg.open)point(-1)});
+}
+wall.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible'))point(ps.indexOf(e.target))});
+wall.addEventListener('focusout',function(){if(!dlg.open)point(-1)});
+
+var at=0;
+function show(i){
+  at=(i+ps.length)%ps.length;var p=ps[at],g=function(s){var x=p.querySelector(s);return x?x.textContent:''},im=$('di'),th=p.querySelector('img');
+  root.style.setProperty('--c',p.dataset.c);
+  im.src=th.currentSrc||th.src;im.alt=th.alt;
+  im.style.aspectRatio=p.dataset.r;im.style.width=R[at]>=1?'100%':'auto';im.style.height=R[at]>=1?'auto':'100%';
+  var full=new Image(),k=at;full.onload=function(){if(k===at)im.src=full.src};full.src=p.href;
+  $('dq').textContent=g('b');$('dn').textContent=g('strong');$('dl').textContent=g('i');$('dt').textContent=g('.t');$('dp').textContent=g('.w');
+  dlg.scrollTop=0;history.replaceState(null,'','#'+p.id.slice(2));
+  [1,-1].forEach(function(d){new Image().src=ps[(at+d+ps.length)%ps.length].href});
+}
+function open(i){show(i);if(!dlg.open)dlg.showModal();document.body.style.overflow='hidden';$('next').focus({preventScroll:true})}
+wall.addEventListener('click',function(e){var p=e.target.closest('.p');if(!p||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(ps.indexOf(p))});
+$('next').onclick=function(){show(at+1)};$('prev').onclick=function(){show(at-1)};$('close').onclick=function(){dlg.close()};
+dlg.addEventListener('close',function(){document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);point(-1);ps[at].focus({preventScroll:true});point(-1)});
+dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+var h=location.hash.slice(1),pi=ps.findIndex(function(p){return p.id==='p-'+h});if(h&&pi>-1)open(pi);
+})();
 </script>
 </body>
 </html>
