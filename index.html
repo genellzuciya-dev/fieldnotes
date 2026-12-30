@@ -4,32 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field Notes, photographs by Genell Zuciya</title>
-<meta name="description" content="Photographs by Genell Zuciya. Each one asks a question.">
+<meta name="description" content="Photographs and microscope brushes by Genell Zuciya, multidisciplinary artist, inventor and biomimicry practitioner.">
 <meta property="og:title" content="Field Notes, photographs by Genell Zuciya">
 <meta property="og:description" content="Photographs by Genell Zuciya. Each one asks a question.">
-<meta property="og:image" content="https://genellzuciya-dev.github.io/fieldnotes/images/hummingbird.jpg">
+<meta property="og:image" content="https://genellzuciya-dev.github.io/fieldnotes/images/mush-1-toss.jpg">
+<link rel="preload" as="image" href="hero/hold.webp">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BB-02FF,U+1E00-1EFF}
 :root{--c:#FF9A1F;--k:#000;--gap:3px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--c);transition:background-color .25s}
+html{scroll-behavior:smooth}
 body{font:400 1rem/1.5 Archivo,"Arial Narrow",Arial,sans-serif;color:var(--k);min-height:100vh}
 a{color:inherit}
 :focus-visible{outline:4px solid #000;outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}
 
-.top{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:.55rem 1.1rem .65rem}
+.hero{height:210vh;height:210svh;background:#7CE3D0}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.reel{position:relative;flex:1;min-height:0;background:#12331f}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;visibility:hidden}
+.reel img.f{visibility:visible}
+.nav{position:absolute;z-index:2;top:0;right:0;display:flex;background:#7CE3D0}
+.nav a{padding:.8rem 1.05rem;font-weight:650;text-decoration:none}
+.nav a:hover{background:#000;color:#fff}
+.id{display:flex;align-items:flex-end;justify-content:space-between;gap:2.5rem;padding:.9rem 1.1rem 1.1rem}
+.id h1{font-weight:850;font-stretch:62%;font-size:min(12.4vw,24vh);line-height:.8;letter-spacing:-.022em;white-space:nowrap;padding-bottom:.13em}
+.id p{max-width:40ch;font-size:1.06rem;line-height:1.45}
+.id p+p{margin-top:.5rem;font-weight:650}
+
+.top{position:sticky;top:0;z-index:3;background:var(--c);transition:background-color .25s;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:.55rem 1.1rem .65rem}
 .q{font-weight:850;font-stretch:62%;font-size:min(4.1vw,4.4rem);line-height:1;letter-spacing:-.012em;white-space:nowrap}
 .who{flex:none;font-size:.88rem;line-height:1.4;text-align:right}
-.who h1{font-size:1rem;font-weight:750;line-height:1.3}
-.who a{margin-left:.9rem;text-underline-offset:.2em}
+.who{font-weight:600}
 
-.wall{display:flex;flex-wrap:wrap;gap:var(--gap)}
+.wall{padding-bottom:var(--gap);background:var(--c);transition:background-color .25s;display:flex;flex-wrap:wrap;gap:var(--gap)}
 .p{position:relative;display:block;flex:var(--r) 1 calc(var(--r)*180px);overflow:hidden;cursor:zoom-in;background:rgba(0,0,0,.25)}
 .wall.set .p{flex:none}
 .p img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
 .d{display:none}
 .wall.on .p:not(.cur) img{opacity:.28}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) clamp(20rem,33vw,33rem);min-height:100vh;min-height:100svh}
+.big{font-weight:850;font-stretch:62%;font-size:clamp(3rem,6vw,6rem);line-height:.9;letter-spacing:-.015em;text-wrap:balance}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;padding:1.6rem}
+.side p{font-size:1.1rem;max-width:40ch}
+.go{display:inline-block;padding:1rem 1.2rem;font-weight:700;text-decoration:none;background:var(--i,#000);color:#1F0A33}
+.paint{background:#1F0A33;color:#fff;--i:#C6F24E}
+.paint canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.pad{position:relative;min-height:0}
+.pad span{position:absolute;left:1.1rem;top:1rem;font-weight:650;pointer-events:none;background:#1F0A33;padding:.2rem .45rem}
+.paint .side{background:#1F0A33;border-left:3px solid var(--i)}
+.paint .big{min-height:2.7em}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:1.2rem 0 .9rem}
+.sw button{aspect-ratio:1;padding:0;border:0;background-size:220%;background-blend-mode:multiply;min-height:0}
+.sw button[aria-pressed=true]{outline:4px solid #fff;outline-offset:0;z-index:1}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.paint .plain{color:#fff;border-color:#fff}
+.paint .plain:hover{background:#fff;color:#1F0A33}
+.paint :focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:none}
+
+.me{background:#F3A064}
+.me .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.me .pic{position:relative;min-height:0}.me .pic img{position:absolute;inset:0}
+.links{list-style:none;border-top:3px solid #000}
+.links a{display:block;padding:.85rem .2rem;border-bottom:3px solid #000;text-decoration:none}
+.links a:hover{background:#000;color:#fff;padding-left:.8rem}
+.links b{display:block;font-size:1.3rem;line-height:1.25;font-weight:800;font-stretch:85%}
 
 dialog{border:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--c);color:#000;overflow:auto}
 .v{display:grid;grid-template-columns:minmax(0,1fr) clamp(19rem,29vw,28rem);min-height:100%}
@@ -49,8 +90,21 @@ button:hover{background:#000;color:#fff}
 @media(max-width:820px){
   .top{display:block;padding:.9rem .9rem 1rem}
   .q{font-size:clamp(2.5rem,12.5vw,4rem);line-height:.92;white-space:normal}
-  .who{text-align:left;margin-top:.8rem}
-  .who a{margin:0 1rem 0 0;display:inline-block;padding:.35rem 0}
+  .who{display:none}
+  .q{min-height:1.84em;font-size:clamp(2.1rem,10.4vw,3.4rem)!important}
+  .hero{height:190vh;height:190svh}
+  .id{display:block}
+  .id h1{font-size:19.6vw;margin-bottom:.35rem}
+  .id p{font-size:1rem}
+  .nav a{padding:.75rem .8rem}
+  .reel img{object-position:15% 40%}
+  .reel img:last-child{object-position:24% 40%}
+  .split{display:block;min-height:0}
+  .pad{height:58vh;height:58svh}
+  .paint .side{border-left:0;border-top:3px solid var(--i)}
+  .side{padding:1.3rem .9rem 1.8rem}
+  .me .pic{aspect-ratio:3/2.4}
+  .wall.on .p:not(.cur) img{opacity:.55}
   .v{display:block}
   .v figure{position:static;height:auto;min-height:0}
   .v figure img{width:100%;max-height:62vh;max-height:62dvh}
@@ -61,14 +115,25 @@ button:hover{background:#000;color:#fff}
 </style>
 </head>
 <body>
-<header class="top">
-  <p class="q" id="q" aria-hidden="true">What do you notice first?</p>
-  <div class="who">
-    <h1>Field Notes, photographs by Genell Zuciya</h1>
-    <a href="mailto:genellzuciya@gmail.com">Email</a><a href="https://www.ilovephotons.com/">Design work</a><a href="https://www.nexuslabspace.com/">Nexus Lab Space</a>
+<header class="hero" id="top">
+  <div class="stage">
+    <nav class="nav" aria-label="Page"><a href="#photos">Photos</a><a href="#brushes">Brushes</a><a href="#about">About</a></nav>
+    <div class="reel" id="reel">
+      <img class="f" src="hero/hold.webp" alt="Genell holds up a large layered hoof fungus beside another naturalist in a green forest.">
+      <img src="hero/toss.webp" alt="The fungus is in the air between them.">
+      <img src="hero/laugh.webp" alt="Genell has caught it, and both of them are laughing.">
+    </div>
+    <div class="id">
+      <h1>Genell Zuciya</h1>
+      <div><p>I’m a multidisciplinary artist, inventor, and biomimicry practitioner who explores how the intelligence of living systems can inform new technologies and expand human imagination.</p>
+      <p>That’s a hoof fungus I’m throwing.</p></div>
+    </div>
   </div>
 </header>
-<main class="wall" id="wall">
+<main>
+<section id="photos" aria-label="Photographs">
+<div class="top"><h2 class="q" id="q">What do you notice first?</h2><p class="who" id="hint">Point at a photo. Click for its story.</p></div>
+<div class="wall" id="wall">
 <a class="p" id="p-hummingbird" href="images/hummingbird.jpg" data-r="1.4996" data-c="#9FD13B" style="--r:1.4996">
 <img src="thumbs/hummingbird.webp" width="840" height="560" alt="A hummingbird with iridescent green and blue plumage perched on a mossy branch, its long black bill lifted.">
 <span class="d"><b>Is this bird green?</b><strong>Hummingbird</strong><i lang="la">Trochilidae</i><span class="t">There is no green pigment here. Microscopic layers in each feather interfere with light, and green is what comes back to you. Turn the bird and the color moves.</span><span class="w">Costa Rica</span></span></a>
@@ -108,15 +173,6 @@ button:hover{background:#000;color:#fff}
 <a class="p" id="p-cardinal" href="images/cardinal.jpg" data-r="1.5004" data-c="#FF6A52" style="--r:1.5004">
 <img src="thumbs/cardinal.webp" width="840" height="560" alt="A red-crested cardinal with a scarlet head, white breast and grey wings on a vine in dappled light.">
 <span class="d"><b>When does a newcomer become a local?</b><strong>Red-crested cardinal</strong><i lang="la">Paroaria coronata</i><span class="t">Native to South America, introduced to Hawaiʻi around the 1930s, and at home there now.</span><span class="w">Oʻahu, Hawaiʻi</span></span></a>
-<a class="p" id="p-mush-1-toss" href="images/mush-1-toss.jpg" data-r="1.3333" data-c="#8CC7A1" style="--r:1.3333">
-<img src="thumbs/mush-1-toss.webp" width="747" height="560" alt="Genell tosses a large layered hoof fungus into the air toward a laughing companion in a green forest.">
-<span class="d"><b>When did you last pass on a discovery?</b><strong>The toss</strong><i lang="la">Fomes fomentarius</i><span class="t">A hoof fungus the size of a dinner plate. The only reasonable response is to hand it to someone else.</span><span class="w">Pacific Northwest</span></span></a>
-<a class="p" id="p-mush-2-handoff" href="images/mush-2-handoff.jpg" data-r="1.3333" data-c="#8CC7A1" style="--r:1.3333">
-<img src="thumbs/mush-2-handoff.webp" width="747" height="560" alt="Genell and another naturalist passing the large hoof fungus between them, both smiling.">
-<span class="d"><b>What would you carry to start a fire?</b><strong>The handoff</strong><i lang="la">Fomes fomentarius</i><span class="t">Ötzi the Iceman carried this fungus more than 5,000 years ago. It is good tinder.</span><span class="w">Pacific Northwest</span></span></a>
-<a class="p" id="p-mush-3-laugh" href="images/mush-3-laugh.jpg" data-r="1.3333" data-c="#8CC7A1" style="--r:1.3333">
-<img src="thumbs/mush-3-laugh.webp" width="747" height="560" alt="Both naturalists laughing, Genell holding the hoof fungus out to show it.">
-<span class="d"><b>When did nature last make you laugh?</b><strong>The laugh</strong><i lang="la">Fomes fomentarius</i><span class="t">Two naturalists, one very large fungus.</span><span class="w">Pacific Northwest</span></span></a>
 <a class="p" id="p-nl-boulders" href="images/nl-boulders.jpg" data-r="0.7500" data-c="#7FA6E8" style="--r:0.7500">
 <img src="thumbs/nl-boulders.webp" width="420" height="560" alt="White boulders · Newfoundland">
 <span class="d"><b>What wears you smooth?</b><strong>White boulders</strong><span class="t">Pale boulders worn smooth on the shore, with a fishing village strung along the far side of the water.</span><span class="w">Newfoundland</span></span></a>
@@ -150,12 +206,41 @@ button:hover{background:#000;color:#fff}
 <a class="p" id="p-nl-bay" href="images/nl-bay.jpg" data-r="2.0438" data-c="#86AEE6" style="--r:2.0438">
 <img src="thumbs/nl-bay.webp" width="1145" height="560" alt="Bay and village · Newfoundland">
 <span class="d"><b>What stays when the weather doesn’t?</b><strong>The village across the water</strong><span class="t">A clear northern day: rock, water, sky, and a line of houses that have weathered many winters.</span><span class="w">Gulf of St. Lawrence, Newfoundland</span></span></a>
-<a class="p" id="p-gz-cows" href="images/gz-cows.jpg" data-r="1.5007" data-c="#E9A06C" style="--r:1.5007">
-<img src="thumbs/gz-cows.webp" width="840" height="560" alt="Genell Zuciya standing between two ginger Highland cattle in a barn, one hand resting toward each, smiling.">
-<span class="d"><b>Who is watching whom?</b><strong>Genell with Highland cattle</strong><i lang="la">Bos taurus taurus</i><span class="t">Genell Zuciya in the barn, one hand out to each side.</span><span class="w"></span></span></a>
 <a class="p" id="p-andes-cattle" href="images/andes-cattle.jpg" data-r="1.5009" data-c="#D8B48E" style="--r:1.5009">
 <img src="thumbs/andes-cattle.webp" width="841" height="560" alt="Two criollo cattle, one brown-and-white with horns and one pale tan, standing on a green Andean hillside above a still lake.">
 <span class="d"><b>What would five centuries of thin air change?</b><strong>Criollo cattle</strong><i lang="la">Bos taurus</i><span class="t">Descended from the first cattle the Spanish brought to the Americas, and bred for generations in high country.</span><span class="w">High Andes, Peru</span></span></a>
+</div>
+</section>
+
+<section class="paint split" id="brushes" aria-labelledby="bq">
+  <div class="pad"><canvas id="cv" role="img" aria-label="A canvas you can paint on with microscope textures"></canvas><span id="cue">Move across here to paint</span></div>
+  <div class="side">
+    <div>
+      <h2 class="big" id="bq" aria-live="polite">What are you painting with?</h2>
+      <div class="sw" id="sw" role="group" aria-label="Choose a texture"></div>
+      <button class="plain" id="wipe">Clear the canvas</button>
+    </div>
+    <div>
+      <p>I photograph leaves, feathers, moss and stone up close, then turn those textures into brushes for Procreate. Through the Lens has 28 of them.</p>
+      <p style="margin-top:1.2rem"><a class="go" href="https://payhip.com/b/9kXR6">Get the brushes</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="me split" id="about" aria-labelledby="aq">
+  <div class="pic"><img src="hero/cows.webp" loading="lazy" alt="Genell smiling in a barn in Scotland with a hand out to a ginger Highland cow on each side."></div>
+  <div class="side">
+    <div>
+      <h2 class="big" id="aq">Who is watching whom?</h2>
+      <p style="margin-top:1.2rem">I photograph cattle wherever I travel. These two were in Scotland. I’ve also met them <a href="#highland-cow" data-go="highland-cow">out in the field</a>, in <a href="#andes-cattle" data-go="andes-cattle">the high Andes of Peru</a> and in <a href="#hi-cattle" data-go="hi-cattle">Hawaiʻi</a>.</p>
+    </div>
+    <ul class="links">
+      <li><a href="https://www.nexuslabspace.com/"><b>Nexus Lab Space</b>My independent innovation studio, where lessons from nature become products, learning tools and experiences.</a></li>
+      <li><a href="https://www.ilovephotons.com/"><b>Design work</b>More than 18 years in immersive design.</a></li>
+      <li><a href="mailto:genellzuciya@gmail.com"><b>Email me</b>genellzuciya@gmail.com</a></li>
+    </ul>
+  </div>
+</section>
 </main>
 <dialog id="dlg" aria-labelledby="dq">
   <div class="v">
@@ -185,14 +270,14 @@ function rowsFor(W,t){
 }
 function total(r){return r.reduce(function(s,x){return s+x.h},0)+G*(r.length-1)}
 function lay(){
-  var W=root.clientWidth,H=window.innerHeight-wall.getBoundingClientRect().top-window.scrollY,rows,k=1;
+  var W=root.clientWidth,H=window.innerHeight-document.querySelector('.top').offsetHeight-G,rows,k=1;
   if(W>820&&H>420){
     var bd=Infinity;
     for(var t=90;t<420;t+=6){var r=rowsFor(W,t),d=Math.abs(Math.log(total(r)/H));if(d<bd){bd=d;rows=r}}
     k=(H-G*(rows.length-1))/(total(rows)-G*(rows.length-1));
     if(k<.86||k>1.16)k=1;               // only a slight crop is allowed to fill the screen
     if(rows.some(function(x){return x.h*k<110})){rows=rowsFor(W,150);k=1}
-  }else rows=rowsFor(W,W>820?170:Math.max(118,W*.31));
+  }else rows=rowsFor(W,W>820?170:Math.max(118,Math.min(165,W*.31)));
   rows.forEach(function(r){var used=0;for(var i=r.a;i<r.b;i++){
     var w=i===r.b-1?W-used:Math.floor(R[i]*r.h);used+=w+G;ps[i].style.width=w+'px';ps[i].style.height=Math.floor(r.h*k)+'px'}});
   wall.classList.add('set');
@@ -201,13 +286,14 @@ lay();var W0=root.clientWidth;if(root.clientWidth!==W0)lay();
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(root.clientWidth!==W0||root.clientWidth>820){W0=root.clientWidth;lay()}},80)});
 if(document.fonts)document.fonts.ready.then(lay);
 
-var cur=-1;
+var HOV=matchMedia('(hover:hover)').matches,cur=-1;
 function point(i){
+  if(i===cur&&i>-1)return;
   if(cur>-1)ps[cur].classList.remove('cur');cur=i;
   if(i<0){wall.classList.remove('on');q.textContent=base;root.style.removeProperty('--c');return}
   ps[i].classList.add('cur');wall.classList.add('on');q.textContent=ps[i].querySelector('b').textContent;root.style.setProperty('--c',ps[i].dataset.c);
 }
-if(matchMedia('(hover:hover)').matches){
+if(HOV){
   wall.addEventListener('mouseover',function(e){var p=e.target.closest('.p');if(p&&!dlg.open)point(ps.indexOf(p))});
   wall.addEventListener('mouseleave',function(){if(!dlg.open)point(-1)});
 }
@@ -225,11 +311,71 @@ function show(i){
   dlg.scrollTop=0;history.replaceState(null,'','#'+p.id.slice(2));
   [1,-1].forEach(function(d){new Image().src=ps[(at+d+ps.length)%ps.length].href});
 }
-function open(i){show(i);if(!dlg.open)dlg.showModal();document.body.style.overflow='hidden';$('next').focus({preventScroll:true})}
+var back=null;
+function open(i,b){back=b||ps[i];show(i);if(!dlg.open)dlg.showModal();document.body.style.overflow='hidden';$('next').focus({preventScroll:true})}
 wall.addEventListener('click',function(e){var p=e.target.closest('.p');if(!p||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(ps.indexOf(p))});
 $('next').onclick=function(){show(at+1)};$('prev').onclick=function(){show(at-1)};$('close').onclick=function(){dlg.close()};
-dlg.addEventListener('close',function(){document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);point(-1);ps[at].focus({preventScroll:true});point(-1)});
+dlg.addEventListener('close',function(){document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);point(-1);if(back)back.focus({preventScroll:true});back=null;point(-1)});
 dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+[].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(ps.findIndex(function(p){return p.id==='p-'+a.dataset.go}),a)})});
+
+// The mushroom: scrolling moves through hold, throw, laugh.
+var hero=$('top'),fr=[].slice.call($('reel').children),fi=0,top=document.querySelector('.top'),tick=0;
+function onScroll(){tick=0;
+  var span=hero.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,scrollY/span)),n=p<.22?0:p<.6?1:2;
+  if(n!==fi){fr[fi].classList.remove('f');fr[n].classList.add('f');fi=n}
+  if(!HOV&&!dlg.open){                     // on touch screens, scrolling does the pointing
+    var y=innerHeight*.52,b=wall.getBoundingClientRect(),hit=-1;
+    if(b.top<y&&b.bottom>y){var row=[],rc;ps.forEach(function(x,i){var c=x.getBoundingClientRect();if(c.top<=y&&c.bottom+G>y){row.push(i);rc=c}});
+      if(row.length)hit=row[Math.min(row.length-1,Math.max(0,Math.floor((y-rc.top)/rc.height*row.length)))]}
+    if(hit!==cur)point(hit)}
+}
+addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(onScroll)},{passive:true});onScroll();
+if(!HOV)$('hint').textContent='Tap a photo for its story.';
+
+// Paint with the grain images from the Through the Lens brushes.
+var B=[['vein-network','#C6F24E','The veins of a leaf.'],['feather-scales','#5CC8FF','A feather.'],['granite-pitted','#FF9A5C','Granite.'],['blade-grain-up','#FFE45C','A blade of grass.'],['moss-crumb','#7CE3A0','Moss.'],['barnacle-crust','#FF7FC8','A crust of barnacles.']];
+var cv=$('cv'),cx=cv.getContext('2d'),bi=0,ink=[],strokes=[],live=null,len=0,told=false,D=Math.min(2,devicePixelRatio||1),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+B.forEach(function(b,i){
+  var s=document.createElement('button');s.type='button';s.setAttribute('aria-label','Texture '+(i+1)+' of '+B.length);s.setAttribute('aria-pressed',String(!i));
+  s.style.backgroundImage='url(grain/'+b[0]+'.jpg)';s.style.backgroundColor=b[1];$('sw').appendChild(s);
+  s.onclick=function(){pick(i);demo(i)};
+  var im=new Image();im.onload=function(){                 // tint the grain, then mirror it so the tile has no seams
+    var n=im.naturalWidth,a=document.createElement('canvas');a.width=a.height=n;var g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+    var rgb=[1,3,5].map(function(k){return parseInt(b[1].substr(k,2),16)}),d;
+    try{d=g.getImageData(0,0,n,n);for(var k=0;k<d.data.length;k+=4){var l=d.data[k]/255;d.data[k]=rgb[0];d.data[k+1]=rgb[1];d.data[k+2]=rgb[2];d.data[k+3]=255*Math.min(1,Math.max(0,(l-.12)*1.45))}g.putImageData(d,0,0)}
+    catch(e){g.globalCompositeOperation='multiply';g.fillStyle=b[1];g.fillRect(0,0,n,n)}
+    var m=document.createElement('canvas');m.width=m.height=2*n;var q=m.getContext('2d');
+    [[1,1],[-1,1],[1,-1],[-1,-1]].forEach(function(f){q.setTransform(f[0],0,0,f[1],f[0]<0?2*n:0,f[1]<0?2*n:0);q.drawImage(a,0,0)});
+    ink[i]=cx.createPattern(m,'repeat');redraw()};
+  im.src='grain/'+b[0]+'.jpg';
+});
+function pick(i){bi=i;live=null;len=0;told=false;$('bq').textContent='What are you painting with?';[].forEach.call($('sw').children,function(s,k){s.setAttribute('aria-pressed',String(k===i))})}
+function size(){var r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*D;cv.height=r.height*D;redraw()}
+function wide(){return Math.max(64,Math.min(150,cv.clientWidth*.14))}
+function draw(s,from){if(!ink[s.b]||s.p.length<2)return;cx.setTransform(D,0,0,D,0,0);cx.strokeStyle=ink[s.b];cx.lineWidth=s.w;cx.lineCap='butt';cx.lineJoin='round';
+  cx.beginPath();var p=s.p,i=Math.max(1,from||1);
+  if(from){cx.save();cx.lineCap='round'}
+  cx.moveTo(p[i-1][0]*cv.clientWidth,p[i-1][1]*cv.clientHeight);for(;i<p.length;i++)cx.lineTo(p[i][0]*cv.clientWidth,p[i][1]*cv.clientHeight);cx.lineCap='round';cx.stroke();if(from)cx.restore()}
+function redraw(){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(function(s){draw(s)})}
+function add(x,y){var W=cv.clientWidth,H=cv.clientHeight;
+  if(!live){live={b:bi,w:wide(),p:[]};strokes.push(live);if(strokes.length>40)strokes.shift()}
+  var l=live.p[live.p.length-1];if(l){var d=Math.hypot((x-l[0])*W,(y-l[1])*H);if(d<5)return;len+=d}
+  live.p.push([x,y]);redraw();
+  if(!told&&len>W*.45){told=true;$('bq').textContent=B[bi][2]}}
+function at2(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+cv.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'&&!e.buttons&&e.pointerType!=='pen'&&e.pressure===0)return;stop();$('cue').hidden=true;var p=at2(e);add(p[0],p[1])});
+cv.addEventListener('pointerdown',function(e){stop();if(e.pointerType!=='mouse'){live=null;var p=at2(e);add(p[0],p[1])}});
+['pointerleave','pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){live=null})});
+$('wipe').onclick=function(){stop();strokes=[];pick(bi);redraw()};
+var run=0;function stop(){if(run){cancelAnimationFrame(run);run=0;live=null}}
+function demo(i){stop();live=null;var y=.2+.6*((i*.37+.35)%1),t0=0;
+  function pt(t){return[-.08+1.16*t,y+Math.sin(t*7+i)*.15]}
+  if(still){for(var k=0;k<=60;k++){var a=pt(k/60);add(a[0],a[1])}live=null;return}
+  run=requestAnimationFrame(function f(n){t0=t0||n;var t=Math.min(1,(n-t0)/1300),a=pt(t*(2-t));add(a[0],a[1]);if(t<1)run=requestAnimationFrame(f);else{run=0;live=null}})}
+new ResizeObserver(size).observe(cv);
+var seen=new IntersectionObserver(function(es){if(es[0].isIntersecting){seen.disconnect();demo(0);}},{threshold:.45});seen.observe(cv);
+
 var h=location.hash.slice(1),pi=ps.findIndex(function(p){return p.id==='p-'+h});if(h&&pi>-1)open(pi);
 })();
 </script>
