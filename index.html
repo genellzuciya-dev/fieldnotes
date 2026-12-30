@@ -3,37 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Field Notes, photographs by Genell Zuciya</title>
-<meta name="description" content="Photographs and microscope brushes by Genell Zuciya, multidisciplinary artist, inventor and biomimicry practitioner.">
-<meta property="og:title" content="Field Notes, photographs by Genell Zuciya">
-<meta property="og:description" content="Photographs by Genell Zuciya. Each one asks a question.">
+<title>Genell Zuciya, multidisciplinary artist</title>
+<meta name="description" content="Photography, microscope brushes and digital tools by Genell Zuciya, multidisciplinary artist, inventor and biomimicry practitioner.">
+<meta property="og:title" content="Genell Zuciya, multidisciplinary artist">
+<meta property="og:description" content="Photography, digital tools and design work by Genell Zuciya.">
 <meta property="og:image" content="https://genellzuciya-dev.github.io/fieldnotes/images/mush-1-toss.jpg">
 <link rel="preload" as="image" href="hero/hold.webp">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BB-02FF,U+1E00-1EFF}
-:root{--c:#FF9A1F;--k:#000;--gap:3px}
+:root{--c:#FF9A1F;--k:#000;--gap:3px;--bar:2.9rem}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--c);transition:background-color .25s}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
 body{font:400 1rem/1.5 Archivo,"Arial Narrow",Arial,sans-serif;color:var(--k);min-height:100vh}
 a{color:inherit}
 :focus-visible{outline:4px solid #000;outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}
 
 .hero{height:210vh;height:210svh;background:#7CE3D0}
-.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:var(--bar)}
 .reel{position:relative;flex:1;min-height:0;background:#12331f}
 .reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;visibility:hidden}
 .reel img.f{visibility:visible}
-.nav{position:absolute;z-index:2;top:0;right:0;display:flex;background:#7CE3D0}
-.nav a{padding:.8rem 1.05rem;font-weight:650;text-decoration:none}
-.nav a:hover{background:#000;color:#fff}
+.nav{position:fixed;z-index:5;inset:0 0 auto 0;height:var(--bar);display:flex;align-items:stretch;justify-content:flex-end;background:#000;color:#fff;padding:0 .3rem}
+.nav a{display:flex;align-items:center;padding:0 .95rem;font-weight:650;text-decoration:none;white-space:nowrap}
+.nav a:hover{background:#7CE3D0;color:#000}
+.nav .me0{margin-right:auto;font-weight:800;visibility:hidden}
+.nav.past .me0{visibility:visible}
+.nav :focus-visible{outline-color:#7CE3D0;box-shadow:none}
 .id{display:flex;align-items:flex-end;justify-content:space-between;gap:2.5rem;padding:.9rem 1.1rem 1.1rem}
 .id h1{font-weight:850;font-stretch:62%;font-size:min(12.4vw,24vh);line-height:.8;letter-spacing:-.022em;white-space:nowrap;padding-bottom:.13em}
 .id p{max-width:40ch;font-size:1.06rem;line-height:1.45}
 .id p+p{margin-top:.5rem;font-weight:650}
 
-.top{position:sticky;top:0;z-index:3;background:var(--c);transition:background-color .25s;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:.55rem 1.1rem .65rem}
+.top{position:sticky;top:var(--bar);z-index:3;background:var(--c);transition:background-color .25s;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:.55rem 1.1rem .65rem}
 .q{font-weight:850;font-stretch:62%;font-size:min(4.1vw,4.4rem);line-height:1;letter-spacing:-.012em;white-space:nowrap}
 .who{flex:none;font-size:.88rem;line-height:1.4;text-align:right}
 .who{font-weight:600}
@@ -45,7 +48,7 @@ a{color:inherit}
 .d{display:none}
 .wall.on .p:not(.cur) img{opacity:.28}
 
-.split{display:grid;grid-template-columns:minmax(0,1fr) clamp(20rem,33vw,33rem);min-height:100vh;min-height:100svh}
+.split{display:grid;grid-template-columns:minmax(0,1fr) clamp(20rem,33vw,33rem);min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar))}
 .big{font-weight:850;font-stretch:62%;font-size:clamp(3rem,6vw,6rem);line-height:.9;letter-spacing:-.015em;text-wrap:balance}
 .side{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;padding:1.6rem}
 .side p{font-size:1.1rem;max-width:40ch}
@@ -64,6 +67,12 @@ a{color:inherit}
 .paint .plain:hover{background:#fff;color:#1F0A33}
 .paint :focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:none}
 
+.soon{display:grid;grid-template-columns:clamp(17rem,27vw,27rem) minmax(0,1fr);gap:1.6rem;align-items:center;background:#B9FF3F;padding:1.6rem}
+.soon .big{font-size:clamp(2.8rem,4.8vw,4.8rem)}
+.soon p{font-size:1.1rem;margin-top:1rem;max-width:40ch}
+.soon img{display:block;width:100%;height:auto}
+.soon .go{color:#fff}
+.go:hover{background:#fff;color:#000!important}
 .me{background:#F3A064}
 .me .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .me .pic{position:relative;min-height:0}.me .pic img{position:absolute;inset:0}
@@ -96,7 +105,11 @@ button:hover{background:#000;color:#fff}
   .id{display:block}
   .id h1{font-size:19.6vw;margin-bottom:.35rem}
   .id p{font-size:1rem}
-  .nav a{padding:.75rem .8rem}
+  .nav{justify-content:space-between;padding:0 .15rem}
+  .nav a{padding:0 .25rem;font-stretch:62%;font-size:min(1.05rem,4vw)}
+  .nav .me0{display:none}
+  .soon{display:block!important}
+  .soon img{margin-top:1.2rem}
   .reel img{object-position:15% 40%}
   .reel img:last-child{object-position:24% 40%}
   .split{display:block;min-height:0}
@@ -115,9 +128,11 @@ button:hover{background:#000;color:#fff}
 </style>
 </head>
 <body>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="me0" href="#top">Genell Zuciya</a><a href="#photos">Photography</a><a href="https://www.ilovephotons.com/">Design work</a><a href="https://www.nexuslabspace.com/">Nexus Lab Space</a><a href="#tools">Digital tools</a><a href="#contact">Contact</a>
+</nav>
 <header class="hero" id="top">
   <div class="stage">
-    <nav class="nav" aria-label="Page"><a href="#photos">Photos</a><a href="#brushes">Brushes</a><a href="#contact">Contact</a></nav>
     <div class="reel" id="reel">
       <img class="f" src="hero/hold.webp" alt="Genell holds up a large layered hoof fungus beside another naturalist in a green forest.">
       <img src="hero/toss.webp" alt="The fungus is in the air between them.">
@@ -212,7 +227,7 @@ button:hover{background:#000;color:#fff}
 </div>
 </section>
 
-<section class="paint split" id="brushes" aria-labelledby="bq">
+<section class="paint split" id="tools" aria-labelledby="bq">
   <div class="pad"><canvas id="cv" role="img" aria-label="A canvas you can paint on with microscope textures"></canvas><span id="cue">Move across here to paint</span></div>
   <div class="side">
     <div>
@@ -225,6 +240,15 @@ button:hover{background:#000;color:#fff}
       <p style="margin-top:1.2rem"><a class="go" href="https://payhip.com/b/9kXR6">Get the brushes</a></p>
     </div>
   </div>
+</section>
+
+<section class="soon" aria-labelledby="nq">
+  <div>
+    <h2 class="big" id="nq">Your field notebook is next.</h2>
+    <p>The Nature Lab is my app for iPhone and iPad, coming soon. Observe, photograph and sketch the living world, and unlock biomimicry insights as you go.</p>
+    <p><a class="go" href="https://www.nexuslabspace.com/contact/?launch=nature-lab#contact">Tell me when it launches</a></p>
+  </div>
+  <img src="hero/nature-lab.webp" loading="lazy" width="1800" height="963" alt="Four screens from The Nature Lab: a field journal, an entry with photos and a leaf sketch, a biomimicry insight about leaf veins, and a specimen collection.">
 </section>
 
 <section class="me split" id="contact" aria-labelledby="aq">
@@ -270,7 +294,7 @@ function rowsFor(W,t){
 }
 function total(r){return r.reduce(function(s,x){return s+x.h},0)+G*(r.length-1)}
 function lay(){
-  var W=root.clientWidth,H=window.innerHeight-document.querySelector('.top').offsetHeight-G,rows,k=1;
+  var W=root.clientWidth,H=window.innerHeight-$('nav').offsetHeight-document.querySelector('.top').offsetHeight-G,rows,k=1;
   if(W>820&&H>420){
     var bd=Infinity;
     for(var t=90;t<420;t+=6){var r=rowsFor(W,t),d=Math.abs(Math.log(total(r)/H));if(d<bd){bd=d;rows=r}}
@@ -323,6 +347,7 @@ dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(at+1);if
 var hero=$('top'),fr=[].slice.call($('reel').children),fi=0,top=document.querySelector('.top'),tick=0;
 function onScroll(){tick=0;
   var span=hero.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,scrollY/span)),n=p<.22?0:p<.6?1:2;
+  $('nav').classList.toggle('past',scrollY>span+innerHeight*.5);
   if(n!==fi){fr[fi].classList.remove('f');fr[n].classList.add('f');fi=n}
   if(!HOV&&!dlg.open){                     // on touch screens, scrolling does the pointing
     var y=innerHeight*.52,b=wall.getBoundingClientRect(),hit=-1;
