@@ -62,9 +62,9 @@ a{color:inherit}
 .paint canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
 .pad{position:relative;min-height:0}
 .pad span{position:absolute;left:1.1rem;top:1rem;font-weight:650;pointer-events:none;background:#1F0A33;padding:.2rem .45rem}
-.paint .side{background:#1F0A33;border-left:3px solid var(--i)}
-.paint .big{min-height:2.7em}
-.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:1.2rem 0 .9rem}
+.paint .side{justify-content:center;gap:1.7rem;background:#1F0A33;border-left:3px solid var(--i)}
+.paint .big{font-size:clamp(2.6rem,4.3vw,4.6rem);min-height:1.8em;display:flex;align-items:flex-end}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:.9rem 0 .8rem}
 .sw button{aspect-ratio:1;padding:0;border:0;background-size:220%;background-blend-mode:multiply;min-height:0}
 .sw button[aria-pressed=true]{outline:4px solid #fff;outline-offset:0;z-index:1}
 .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
@@ -124,6 +124,8 @@ button:hover{background:#000;color:#fff}
   .pad{height:58vh;height:58svh}
   .paint .side{border-left:0;border-top:3px solid var(--i)}
   .side{padding:1.3rem .9rem 1.8rem}
+  .paint .side{gap:1.3rem}
+  .paint .big{font-size:min(8.6vw,4.2rem);min-height:0;white-space:nowrap}
   .me .pic{aspect-ratio:3/2.4}
   .wall.on .p:not(.cur) img{opacity:.55}
   .v{display:block}
