@@ -78,6 +78,14 @@ a{color:inherit}
 .soon img{display:block;width:100%;height:auto}
 .soon .go{color:#fff}
 .go:hover{background:#fff;color:#000!important}
+.lib{background:#5426C9;color:#fff}
+.lib figure{position:relative;min-height:0;background:#000}
+.lib video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lib button{position:absolute;left:1.1rem;bottom:1rem;background:#fff;border:0}
+.lib .side{justify-content:center;gap:1.1rem}
+.lib .big{font-size:clamp(2.8rem,4.8vw,4.8rem)}
+.lib .fine{font-size:.92rem;line-height:1.45}
+.lib a{color:inherit}
 .me{background:#F3A064}
 .me .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .me .pic{position:relative;min-height:0}.me .pic img{position:absolute;inset:0}
@@ -127,6 +135,7 @@ button:hover{background:#000;color:#fff}
   .paint .side{gap:1.3rem}
   .paint .big{font-size:min(8.6vw,4.2rem);min-height:0;white-space:nowrap}
   .me .pic{aspect-ratio:3/2.4}
+  .lib figure{aspect-ratio:7/5}
   .wall.on .p:not(.cur) img{opacity:.55}
   .v{display:block}
   .v figure{position:static;height:auto;min-height:0}
@@ -266,6 +275,19 @@ button:hover{background:#000;color:#fff}
     <p><a class="go" href="https://www.nexuslabspace.com/contact/?launch=nature-lab#contact">Tell me when it launches</a></p>
   </div>
   <img src="hero/nature-lab.webp" loading="lazy" width="1800" height="963" alt="Four screens from The Nature Lab: a field journal, an entry with photos and a leaf sketch, a biomimicry insight about leaf veins, and a specimen collection.">
+</section>
+
+<section class="lib split" aria-labelledby="lq">
+  <figure>
+    <video id="vid" muted loop playsinline preload="none" poster="media/shelf-portal.webp" src="media/shelf-portal.mp4" aria-label="A hand with a magic wand pinches a floating book, picks Biomimicry, and matching books swirl around the room until one opens."></video>
+    <button id="vp" type="button">Play</button>
+  </figure>
+  <div class="side">
+    <h2 class="big" id="lq">What do you feel like reading?</h2>
+    <p>A few years ago I imagined a virtual library I could explore by feeling, by research topic or by what I’m doing that day. So I 3D printed a phone VR headset, designed the app and catalogued nearly 600 of my own books. Now I pinch a floating book, and my shelves swirl around me.</p>
+    <p><strong>My Shelf Portal is coming soon to TestFlight.</strong></p>
+    <p class="fine">I designed the experience and used Claude to write the Swift code. The headset is my remix of brenpoly’s design on MakerWorld. Book covers are from Open Library.</p>
+  </div>
 </section>
 
 <section class="me split" id="contact" aria-labelledby="aq">
@@ -418,6 +440,13 @@ function demo(i){stop();live=null;var y=.2+.6*((i*.37+.35)%1),t0=0;
   run=requestAnimationFrame(function f(n){t0=t0||n;var t=Math.min(1,(n-t0)/1300),a=pt(t*(2-t));add(a[0],a[1]);if(t<1)run=requestAnimationFrame(f);else{run=0;live=null}})}
 new ResizeObserver(size).observe(cv);
 var seen=new IntersectionObserver(function(es){if(es[0].isIntersecting){seen.disconnect();demo(0);}},{threshold:.45});seen.observe(cv);
+
+// The library clip plays only while it is on screen, and people can stop it.
+var vid=$('vid'),vp=$('vp'),held=still;
+function lab(){vp.textContent=vid.paused?'Play':'Pause'}
+vid.onplay=vid.onpause=lab;
+vp.onclick=function(){if(vid.paused){held=false;vid.play()}else{held=true;vid.pause()}};
+new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!held){var p=vid.play();if(p)p.catch(function(){})}}else vid.pause()},{threshold:.35}).observe(vid);
 
 var h=location.hash.slice(1),pi=ps.findIndex(function(p){return p.id==='p-'+h});if(h&&pi>-1)open(pi);
 })();
