@@ -8,7 +8,7 @@
 <meta property="og:title" content="Genell Zuciya, multidisciplinary artist">
 <meta property="og:description" content="Photography, digital tools and design work by Genell Zuciya.">
 <meta property="og:image" content="https://genellzuciya-dev.github.io/fieldnotes/images/mush-2-handoff.jpg">
-<link rel="preload" as="image" href="hero/hold.webp">
+<link rel="preload" as="image" href="hero/fungus-1.webp">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/archivo-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BB-02FF,U+1E00-1EFF}
@@ -21,9 +21,9 @@ a{color:inherit}
 :focus-visible{outline:4px solid #000;outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}
 
 .hero{background:#7CE3D0}
-.stage{height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:var(--bar)}
-.reel{position:relative;flex:1;min-height:0;background:#12331f}
-.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.stage{padding-top:var(--bar)}
+.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.reel img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#12331f}
 .nav{position:fixed;z-index:5;inset:0 0 auto 0;height:var(--bar);display:flex;align-items:stretch;justify-content:flex-end;background:#000;color:#fff;padding:0 .3rem}
 .nav a{display:flex;align-items:center;padding:0 .95rem;font-weight:650;text-decoration:none;white-space:nowrap}
 .nav a:hover{background:#7CE3D0;color:#000}
@@ -113,6 +113,7 @@ button:hover{background:#000;color:#fff}
   .who{display:none}
   .q{min-height:1.84em;font-size:clamp(2.1rem,10.4vw,3.4rem)!important}
   .id{display:block}
+  .id>div:not(.two){justify-self:start}
   .id h1{font-size:19.6vw;margin-bottom:.35rem}
   .id p{font-size:.97rem;line-height:1.35}
   .two{grid-template-columns:1fr;gap:3px;margin-top:.6rem}
@@ -123,8 +124,8 @@ button:hover{background:#000;color:#fff}
   .nav .me0{display:none}
   .soon{display:block!important}
   .soon img{margin-top:1.2rem}
-  .reel img{object-position:15% 40%}
-  .reel img:last-child{object-position:24% 40%}
+  .reel img{aspect-ratio:3/4;object-position:12% 50%}
+  .reel img:last-child{object-position:36% 50%}
   .split{display:block;min-height:0}
   .pad{height:58vh;height:58svh}
   .paint .side{border-left:0;border-top:3px solid var(--i)}
@@ -151,7 +152,9 @@ button:hover{background:#000;color:#fff}
 <header class="hero" id="top">
   <div class="stage">
     <div class="reel" id="reel">
-      <img src="hero/hold.webp" alt="Genell holds up a large layered hoof fungus beside another naturalist in a green forest.">
+      <img src="hero/fungus-1.webp" width="1280" height="960" alt="Genell holds a large layered hoof fungus out to another naturalist in a green forest.">
+      <img src="hero/fungus-2.webp" width="1280" height="960" alt="Genell tosses the hoof fungus into the air between them, eyes wide.">
+      <img src="hero/fungus-3.webp" width="1280" height="960" alt="Genell holds the hoof fungus again and smiles at the camera while the other naturalist laughs.">
     </div>
     <div class="id">
       <h1>Genell Zuciya</h1>
