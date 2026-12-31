@@ -404,7 +404,7 @@ var cv=$('cv'),cx=cv.getContext('2d'),bi=0,ink=[],strokes=[],live=null,len=0,tol
 B.forEach(function(b,i){
   var s=document.createElement('button');s.type='button';s.setAttribute('aria-label','Texture '+(i+1)+' of '+B.length);s.setAttribute('aria-pressed',String(!i));
   s.style.backgroundImage='url(grain/'+b[0]+'.jpg)';s.style.backgroundColor=b[1];$('sw').appendChild(s);
-  s.onclick=function(){pick(i);demo(i)};
+  s.onclick=function(){pick(i);if(!cleared)demo(i)};
   var im=new Image();im.onload=function(){                 // tint the grain, then mirror it so the tile has no seams
     var n=im.naturalWidth,a=document.createElement('canvas');a.width=a.height=n;var g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
     var rgb=[1,3,5].map(function(k){return parseInt(b[1].substr(k,2),16)}),d;
@@ -432,7 +432,9 @@ function at2(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.wid
 cv.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'&&!e.buttons&&e.pointerType!=='pen'&&e.pressure===0)return;stop();$('cue').hidden=true;var p=at2(e);add(p[0],p[1])});
 cv.addEventListener('pointerdown',function(e){stop();if(e.pointerType!=='mouse'){live=null;var p=at2(e);add(p[0],p[1])}});
 ['pointerleave','pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){live=null})});
-$('wipe').onclick=function(){stop();strokes=[];pick(bi);redraw()};
+// Once someone clears the canvas they know how it works, so only they paint from then on.
+var cleared=false;
+$('wipe').onclick=function(){cleared=true;seen.disconnect();stop();strokes=[];pick(bi);redraw()};
 var run=0;function stop(){if(run){cancelAnimationFrame(run);run=0;live=null}}
 function demo(i){stop();live=null;var y=.2+.6*((i*.37+.35)%1),t0=0;
   function pt(t){return[-.08+1.16*t,y+Math.sin(t*7+i)*.15]}
