@@ -7,7 +7,7 @@
 <meta name="description" content="Photography, microscope brushes and digital tools by Genell Zuciya, multidisciplinary artist, inventor and biomimicry practitioner.">
 <meta property="og:title" content="Genell Zuciya, multidisciplinary artist">
 <meta property="og:description" content="Photography, digital tools and design work by Genell Zuciya.">
-<meta property="og:image" content="https://genellzuciya-dev.github.io/fieldnotes/images/mush-1-toss.jpg">
+<meta property="og:image" content="https://genellzuciya-dev.github.io/fieldnotes/images/mush-2-handoff.jpg">
 <link rel="preload" as="image" href="hero/hold.webp">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -20,11 +20,10 @@ body{font:400 1rem/1.5 Archivo,"Arial Narrow",Arial,sans-serif;color:var(--k);mi
 a{color:inherit}
 :focus-visible{outline:4px solid #000;outline-offset:-4px;box-shadow:inset 0 0 0 7px #fff}
 
-.hero{height:210vh;height:210svh;background:#7CE3D0}
-.stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:var(--bar)}
+.hero{background:#7CE3D0}
+.stage{height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:var(--bar)}
 .reel{position:relative;flex:1;min-height:0;background:#12331f}
-.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;visibility:hidden}
-.reel img.f{visibility:visible}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
 .nav{position:fixed;z-index:5;inset:0 0 auto 0;height:var(--bar);display:flex;align-items:stretch;justify-content:flex-end;background:#000;color:#fff;padding:0 .3rem}
 .nav a{display:flex;align-items:center;padding:0 .95rem;font-weight:650;text-decoration:none;white-space:nowrap}
 .nav a:hover{background:#7CE3D0;color:#000}
@@ -84,7 +83,6 @@ a{color:inherit}
 .lib button{position:absolute;left:1.1rem;bottom:1rem;background:#fff;border:0}
 .lib .side{justify-content:center;gap:1.1rem}
 .lib .big{font-size:clamp(2.8rem,4.8vw,4.8rem)}
-.lib .fine{font-size:.92rem;line-height:1.45}
 .lib a{color:inherit}
 .me{background:#F3A064}
 .me .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -114,7 +112,6 @@ button:hover{background:#000;color:#fff}
   .q{font-size:clamp(2.5rem,12.5vw,4rem);line-height:.92;white-space:normal}
   .who{display:none}
   .q{min-height:1.84em;font-size:clamp(2.1rem,10.4vw,3.4rem)!important}
-  .hero{height:190vh;height:190svh}
   .id{display:block}
   .id h1{font-size:19.6vw;margin-bottom:.35rem}
   .id p{font-size:.97rem;line-height:1.35}
@@ -154,14 +151,12 @@ button:hover{background:#000;color:#fff}
 <header class="hero" id="top">
   <div class="stage">
     <div class="reel" id="reel">
-      <img class="f" src="hero/hold.webp" alt="Genell holds up a large layered hoof fungus beside another naturalist in a green forest.">
-      <img src="hero/toss.webp" alt="The fungus is in the air between them.">
-      <img src="hero/laugh.webp" alt="Genell has caught it, and both of them are laughing.">
+      <img src="hero/hold.webp" alt="Genell holds up a large layered hoof fungus beside another naturalist in a green forest.">
     </div>
     <div class="id">
       <h1>Genell Zuciya</h1>
       <div><p>I’m a multidisciplinary artist, inventor, and biomimicry practitioner who explores how the intelligence of living systems can inform new technologies and expand human imagination.</p>
-      <p>That’s a hoof fungus I’m throwing!</p>
+      <p>That’s a hoof fungus I’m holding!</p>
 </div>
       <div class="two">
         <a href="https://www.ilovephotons.com/"><b>Design work</b>18+ years in immersive design, from theme parks and museums to concert tours.</a>
@@ -262,7 +257,7 @@ button:hover{background:#000;color:#fff}
       <button class="plain" id="wipe">Clear the canvas</button>
     </div>
     <div>
-      <p>I photograph leaves, feathers, moss and stone up close, then turn those textures into brushes for Procreate. Through the Lens has 28 of them.</p>
+      <p>I photograph leaves, feathers and moss, capture textures from the natural world under my microscope and turn them into Procreate brushes. Through the Lens has 28 of them.</p>
       <p style="margin-top:1.2rem"><a class="go" href="https://payhip.com/b/9kXR6">Get the brushes</a></p>
     </div>
   </div>
@@ -286,7 +281,6 @@ button:hover{background:#000;color:#fff}
     <h2 class="big" id="lq">What do you feel like reading?</h2>
     <p>A few years ago, I imagined how cool it would be to have a virtual library I could explore by my emotion of that moment, by research topic or by my curiosity of that day. So I 3D printed a phone VR headset, designed an AR app and cataloged nearly 600 of my own books. I made my own virtual library that can be explored by endless filters.</p>
     <p><strong>My Shelf Portal is coming soon to TestFlight.</strong></p>
-    <p class="fine">I designed the experience and used Claude to write the Swift code. The headset is my remix of brenpoly’s design on MakerWorld. Book covers are from Open Library.</p>
   </div>
 </section>
 
@@ -383,12 +377,9 @@ dlg.addEventListener('close',function(){document.body.style.overflow='';history.
 dlg.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
 [].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(ps.findIndex(function(p){return p.id==='p-'+a.dataset.go}),a)})});
 
-// The mushroom: scrolling moves through hold, throw, laugh.
-var hero=$('top'),fr=[].slice.call($('reel').children),fi=0,top=document.querySelector('.top'),tick=0;
+var hero=$('top'),top=document.querySelector('.top'),tick=0;
 function onScroll(){tick=0;
-  var span=hero.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,scrollY/span)),n=p<.22?0:p<.6?1:2;
-  $('nav').classList.toggle('past',scrollY>span+innerHeight*.5);
-  if(n!==fi){fr[fi].classList.remove('f');fr[n].classList.add('f');fi=n}
+  $('nav').classList.toggle('past',scrollY>hero.offsetHeight*.5);
   if(!HOV&&!dlg.open){                     // on touch screens, scrolling does the pointing
     var y=innerHeight*.52,b=wall.getBoundingClientRect(),hit=-1;
     if(b.top<y&&b.bottom>y){var row=[],rc;ps.forEach(function(x,i){var c=x.getBoundingClientRect();if(c.top<=y&&c.bottom+G>y){row.push(i);rc=c}});
